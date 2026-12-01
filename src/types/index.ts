@@ -1,0 +1,35 @@
+export interface NavLinkItem {
+  to: string;
+  label: string;
+}
+
+export interface NutritionArticleData {
+  id: string;
+  label: string;
+  title: string;
+  desc: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export type TrainingLevel = 'Beginner' | 'Intermediate' | 'Advanced';
+
+export type TrainingGoal =
+  | 'Build strength'
+  | 'Move with ease'
+  | 'Feel more energized'
+  | 'Build a steady routine';
+
+export type Weekday = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
+
+export interface PlannedDay {
+  day: Weekday;
+  active: boolean;
+  sessionName: string;
+  detail: string;
+}
+
+export type AuthMode = 'login' | 'signup' | 'forgot';

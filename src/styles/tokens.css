@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Supercharge";
+  src: url("/fonts/Supercharge.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root,
+[data-theme="women"] {
+  --bg: #191619;
+  --text: #FFF9FB;
+  --accent: #E887A9;
+  --soft: #F7C5D5;
+  --deep: #C94F7C;
+  --muted: #8A8186;
+  --accent-rgb: 232, 135, 169;
+  --text-rgb: 255, 249, 251;
+  --line: rgba(247, 197, 213, 0.16);
+  --wash: rgba(232, 135, 169, 0.08);
+  --glow: rgba(201, 79, 124, 0.15);
+  --button-ink: #191619;
+  --shadow: 0 28px 70px rgba(14, 8, 12, 0.24);
+}
+
+[data-theme="men"] {
+  --bg: #000d12;
+  --text: #d5f4fe;
+  --accent: #6bd8fd;
+  --soft: #0222a7;
+  --deep: #1812fc;
+  --muted: #6bd8fd;
+  --accent-rgb: 107, 216, 253;
+  --text-rgb: 213, 244, 254;
+  --line: rgba(107, 216, 253, 0.17);
+  --wash: rgba(2, 34, 167, 0.2);
+  --glow: rgba(24, 18, 252, 0.17);
+  --button-ink: #000d12;
+  --shadow: 0 28px 70px rgba(0, 4, 8, 0.35);
+}
