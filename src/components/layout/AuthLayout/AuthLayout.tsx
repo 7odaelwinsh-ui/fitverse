@@ -38,7 +38,7 @@ export function AuthLayout({ eyebrow, heading, lede, children, footerSwitch }: A
 
       <div className="auth-main">
         <div className="auth-card">
-          <Link to="/dashboard" className="auth-brand">
+          <Link to="/" className="auth-brand">
             <Wordmark />
           </Link>
           <span className="eyebrow">{eyebrow}</span>
@@ -49,8 +49,8 @@ export function AuthLayout({ eyebrow, heading, lede, children, footerSwitch }: A
           <div className="auth-prototype-note">
             <Info size={14} />
             <span>
-              Prototype notice: these forms do not authenticate users, send reset links or store account
-              details. A real authentication backend is not connected.
+              Local session prototype: account details and experience preferences are persisted in
+              this browser&apos;s localStorage only. No backend server is connected.
             </span>
           </div>
         </div>

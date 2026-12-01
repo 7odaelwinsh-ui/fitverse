@@ -1,16 +1,44 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandSymbol, Wordmark } from '../../components/common/BrandMark/BrandMark';
-import { ThemeControl } from '../../components/shared/ThemeControl/ThemeControl';
-import { useTheme } from '../../context/ThemeContext';
+import { useAuth } from '../../context/AuthContext';
+import type { Theme } from '../../types/theme';
 import { LandingSide } from './components/LandingSide';
 import './Landing.css';
 
 export function Landing() {
-  const { setTheme } = useTheme();
+  const { selectExperience } = useAuth();
+  const navigate = useNavigate();
+  const [hoveredSide, setHoveredSide] = useState<Theme | null>(null);
+
+  const handleSelectExperience = (experience: Theme) => {
+    selectExperience(experience);
+    navigate(`/signup?experience=${experience}`);
+  };
 
   return (
-    <main className="landing-screen">
+    <main
+      className="landing-screen"
+      data-active={hoveredSide ?? 'neutral'}
+      data-hover={hoveredSide ?? undefined}
+    >
+      <div className="landing-backdrop" aria-hidden="true">
+        <div className="landing-gradient-base" />
+        <video
+          className="landing-video"
+          src="/hero-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
+        <div className="landing-glow landing-glow-women" />
+        <div className="landing-glow landing-glow-men" />
+      </div>
+      <div className="landing-vignette" aria-hidden="true" />
       <div className="landing-grain" aria-hidden="true" />
 
       <LandingSide
@@ -19,17 +47,17 @@ export function Landing() {
         heading="Women"
         description="Build strength on your own terms."
         ctaLabel="Explore women"
-        indexLabel="01 / 02"
-        onSelectTheme={setTheme}
+        onSelectTheme={handleSelectExperience}
+        onHoverChange={setHoveredSide}
       />
 
       <section className="landing-center">
-        <div className="landing-nav">
-          <Link to="/auth/login">Log in</Link>
-          <Link to="/auth/signup" className="landing-signup">
+        <nav className="landing-nav" aria-label="Account links">
+          <Link to="/login">Log in</Link>
+          <Link to="/signup" className="landing-signup">
             Create account <ArrowUpRight size={13} />
           </Link>
-        </div>
+        </nav>
 
         <div className="landing-center-content">
           <BrandSymbol variant="landing" />
@@ -46,12 +74,6 @@ export function Landing() {
           <p className="landing-note">
             Training, recovery and everyday wellbeing—shaped around the way you move.
           </p>
-          <div className="landing-theme-hint">
-            <span className="hint-line" />
-            Choose your experience
-            <span className="hint-line" />
-          </div>
-          <ThemeControl />
         </div>
 
         <div className="landing-center-bottom">
@@ -66,8 +88,8 @@ export function Landing() {
         heading="Men"
         description="Build a practice that moves you forward."
         ctaLabel="Explore men"
-        indexLabel="02 / 02"
-        onSelectTheme={setTheme}
+        onSelectTheme={handleSelectExperience}
+        onHoverChange={setHoveredSide}
       />
     </main>
   );

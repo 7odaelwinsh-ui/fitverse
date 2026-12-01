@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { ArrowDownRight } from 'lucide-react';
 import type { Theme } from '../../../types/theme';
 
@@ -8,8 +7,8 @@ interface LandingSideProps {
   heading: string;
   description: string;
   ctaLabel: string;
-  indexLabel: string;
   onSelectTheme: (theme: Theme) => void;
+  onHoverChange: (theme: Theme | null) => void;
 }
 
 export function LandingSide({
@@ -18,14 +17,17 @@ export function LandingSide({
   heading,
   description,
   ctaLabel,
-  indexLabel,
   onSelectTheme,
+  onHoverChange,
 }: LandingSideProps) {
   return (
-    <section className={`landing-side landing-${theme}`}>
+    <section
+      className={`landing-side landing-${theme}`}
+      onMouseEnter={() => onHoverChange(theme)}
+      onMouseLeave={() => onHoverChange(null)}
+      onClick={() => onSelectTheme(theme)}
+    >
       <div className={`landing-studio-bg studio-${theme}`} aria-hidden="true">
-        <span className="studio-glow studio-glow-primary" />
-        <span className="studio-glow studio-glow-secondary" />
         <svg
           className="studio-geometry"
           viewBox="0 0 600 900"
@@ -34,30 +36,29 @@ export function LandingSide({
         >
           {theme === 'women' ? (
             <>
-              <circle cx="240" cy="330" r="190" stroke="currentColor" strokeOpacity="0.18" />
-              <circle cx="240" cy="330" r="285" stroke="currentColor" strokeOpacity="0.1" />
+              <circle cx="220" cy="340" r="190" stroke="currentColor" strokeOpacity="0.2" />
+              <circle cx="220" cy="340" r="285" stroke="currentColor" strokeOpacity="0.1" />
               <path
-                d="M60 660 C 170 460, 390 420, 540 220"
+                d="M50 670 C 170 460, 380 420, 520 220"
                 stroke="currentColor"
-                strokeOpacity="0.16"
+                strokeOpacity="0.18"
                 strokeWidth="1.2"
               />
             </>
           ) : (
             <>
-              <circle cx="360" cy="340" r="185" stroke="currentColor" strokeOpacity="0.2" />
-              <circle cx="360" cy="340" r="280" stroke="currentColor" strokeOpacity="0.1" />
+              <circle cx="380" cy="340" r="185" stroke="currentColor" strokeOpacity="0.22" />
+              <circle cx="380" cy="340" r="280" stroke="currentColor" strokeOpacity="0.1" />
               <path
-                d="M80 200 L 520 640 M 140 680 L 500 220"
+                d="M90 210 L 520 640 M 150 680 L 500 220"
                 stroke="currentColor"
-                strokeOpacity="0.12"
+                strokeOpacity="0.14"
                 strokeWidth="1"
               />
             </>
           )}
         </svg>
       </div>
-      <div className="side-shade" aria-hidden="true" />
 
       <div className="landing-side-content">
         <div className="landing-side-label">
@@ -65,16 +66,19 @@ export function LandingSide({
           <h2>{heading}</h2>
           <p>{description}</p>
         </div>
-        <Link
+        <button
+          type="button"
           className={`entry-button entry-${theme}`}
-          to="/dashboard"
-          onClick={() => onSelectTheme(theme)}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelectTheme(theme);
+          }}
+          onFocus={() => onHoverChange(theme)}
+          onBlur={() => onHoverChange(null)}
         >
           {ctaLabel} <ArrowDownRight size={17} />
-        </Link>
+        </button>
       </div>
-
-      <span className="side-index">{indexLabel}</span>
     </section>
   );
 }

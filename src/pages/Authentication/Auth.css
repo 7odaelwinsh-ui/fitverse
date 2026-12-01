@@ -4,6 +4,56 @@
   gap: 13px;
 }
 
+.auth-experience-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.auth-experience-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.auth-experience-pills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.auth-exp-pill {
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.auth-exp-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.auth-exp-pill.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--button-ink);
+}
+
 .auth-field {
   display: flex;
   flex-direction: column;

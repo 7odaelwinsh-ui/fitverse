@@ -1,14 +1,41 @@
-import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowRight, LockKeyhole, Mail } from 'lucide-react';
 import { AuthLayout } from '../../../components/layout/AuthLayout/AuthLayout';
-import type { AuthMode } from '../../../types';
+import { useAuth } from '../../../context/AuthContext';
+import { useTheme } from '../../../context/ThemeContext';
+import type { AuthMode, Theme } from '../../../types';
 import '../Auth.css';
 
+function parseExperience(value: string | null): Theme | null {
+  return value === 'women' || value === 'men' ? value : null;
+}
+
 export function AuthScreen({ mode }: { mode: AuthMode }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { theme } = useTheme();
+  const { selectedExperience, selectExperience, signup, login } = useAuth();
+
+  const paramExperience = parseExperience(searchParams.get('experience'));
+  const resolvedExperience: Theme = paramExperience ?? selectedExperience ?? theme;
+
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
   const [showTerms, setShowTerms] = useState(false);
+
+  useEffect(() => {
+    if (paramExperience) {
+      selectExperience(paramExperience);
+    }
+  }, [paramExperience, selectExperience]);
+
+  const handleExperienceSwitch = (next: Theme) => {
+    selectExperience(next);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('experience', next);
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const title =
     mode === 'signup'
@@ -26,37 +53,65 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    if (mode === 'signup' && form.get('password') !== form.get('confirm')) {
-      setFormError('The passwords do not match. Please check both fields.');
+    const email = String(form.get('email') ?? '').trim();
+
+    if (mode === 'signup') {
+      const password = String(form.get('password') ?? '');
+      const confirm = String(form.get('confirm') ?? '');
+      if (password !== confirm) {
+        setFormError('The passwords do not match. Please check both fields.');
+        return;
+      }
+      const name = String(form.get('name') ?? '').trim();
+      setFormError('');
+      const session = signup({
+        name,
+        email,
+        experience: resolvedExperience,
+      });
+      navigate(`/${session.experience}`, { replace: true });
       return;
     }
+
+    if (mode === 'login') {
+      setFormError('');
+      const session = login({
+        email,
+        experience: paramExperience ?? undefined,
+      });
+      navigate(`/${session.experience}`, { replace: true });
+      return;
+    }
+
     setFormError('');
     setSubmitted(true);
   };
+
+  const experienceQuery = paramExperience ? `?experience=${paramExperience}` : '';
 
   const eyebrow =
     mode === 'signup' ? 'START YOUR JOURNEY' : mode === 'forgot' ? 'ACCOUNT SUPPORT' : 'WELCOME BACK';
   const heading = submitted && mode === 'forgot' ? 'Check your inbox.' : title;
   const lede =
     submitted && mode === 'forgot'
-      ? 'If accounts were connected, reset instructions would be sent to the address provided.'
+      ? 'If an email service were connected, reset instructions would be sent to the address provided.'
       : mode === 'signup'
-        ? 'Create a profile to shape your training experience.'
+        ? `Create a profile to enter your ${resolvedExperience === 'women' ? 'Women' : 'Men'} training experience.`
         : mode === 'forgot'
           ? 'Enter your email address and we’ll explain the next step.'
-          : 'Log in to continue your practice.';
+          : 'Log in to continue your saved training experience.';
 
   const footerSwitch = !submitted ? (
     <p className="auth-switch">
       {mode === 'signup' ? (
         <>
-          Already have an account? <Link to="/auth/login">Log in</Link>
+          Already have an account? <Link to={`/login${experienceQuery}`}>Log in</Link>
         </>
       ) : mode === 'forgot' ? (
-        <Link to="/auth/login">Return to log in</Link>
+        <Link to={`/login${experienceQuery}`}>Return to log in</Link>
       ) : (
         <>
-          New to FITVERSE? <Link to="/auth/signup">Create an account</Link>
+          New to FITVERSE? <Link to={`/signup${experienceQuery}`}>Create an account</Link>
         </>
       )}
     </p>
@@ -66,6 +121,30 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
     <AuthLayout eyebrow={eyebrow} heading={heading} lede={lede} footerSwitch={footerSwitch}>
       {!submitted ? (
         <form className="auth-form" onSubmit={handleSubmit}>
+          {mode !== 'forgot' && (
+            <div className="auth-experience-bar" role="group" aria-label="Selected training experience">
+              <span className="auth-experience-label">Experience</span>
+              <div className="auth-experience-pills">
+                <button
+                  type="button"
+                  className={`auth-exp-pill${resolvedExperience === 'women' ? ' is-selected' : ''}`}
+                  aria-pressed={resolvedExperience === 'women'}
+                  onClick={() => handleExperienceSwitch('women')}
+                >
+                  Women
+                </button>
+                <button
+                  type="button"
+                  className={`auth-exp-pill${resolvedExperience === 'men' ? ' is-selected' : ''}`}
+                  aria-pressed={resolvedExperience === 'men'}
+                  onClick={() => handleExperienceSwitch('men')}
+                >
+                  Men
+                </button>
+              </div>
+            </div>
+          )}
+
           {mode === 'signup' && (
             <label className="auth-field">
               Full name
@@ -148,9 +227,9 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
           {mode === 'login' && (
             <div className="auth-extra-row auth-login-options">
               <label className="check-label">
-                <input type="checkbox" name="remember" /> Remember me
+                <input type="checkbox" name="remember" defaultChecked /> Remember me
               </label>
-              <Link to="/auth/forgot-password">Forgot password?</Link>
+              <Link to={`/forgot-password${experienceQuery}`}>Forgot password?</Link>
             </div>
           )}
 
@@ -170,8 +249,8 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
               </label>
               {showTerms && (
                 <p className="terms-preview" id="terms-preview">
-                  Sample terms only: this prototype has no account service or data retention. Replace
-                  this notice with reviewed legal terms before real sign-up is offered.
+                  Sample terms only: this prototype stores your session locally in this browser.
+                  Replace this notice with reviewed legal terms before production launch.
                 </p>
               )}
             </>
@@ -187,30 +266,17 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             {submitLabel} <ArrowRight size={16} />
           </button>
         </form>
-      ) : mode === 'forgot' ? (
+      ) : (
         <div className="reset-confirm">
           <span className="reset-icon">
             <Mail size={20} />
           </span>
           <p>
-            This prototype does not send emails or confirm account ownership. No account data was
-            stored.
+            This prototype does not send emails or confirm account ownership. No external email was
+            dispatched.
           </p>
-          <Link to="/auth/login" className="button button-outline">
+          <Link to={`/login${experienceQuery}`} className="button button-outline">
             Return to log in
-          </Link>
-        </div>
-      ) : (
-        <div className="reset-confirm">
-          <span className="reset-icon">
-            <ShieldCheck size={20} />
-          </span>
-          <p>
-            This screen is a visual prototype only. No account was created and no information was
-            saved.
-          </p>
-          <Link to="/dashboard" className="button button-outline">
-            Explore sample dashboard
           </Link>
         </div>
       )}

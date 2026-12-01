@@ -1,4 +1,5 @@
 import { ErrorBoundary } from './components/common/ErrorBoundary/ErrorBoundary';
+import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { AppRouter } from './router/AppRouter';
 
@@ -19,7 +20,9 @@ function AppShell() {
 export default function App() {
   return (
     <ThemeProvider>
-      <AppShell />
+      <AuthProvider>
+        <AppShell />
+      </AuthProvider>
     </ThemeProvider>
   );
 }
