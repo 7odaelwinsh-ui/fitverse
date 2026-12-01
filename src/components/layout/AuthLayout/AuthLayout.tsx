@@ -1,0 +1,60 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowDownRight, Info } from 'lucide-react';
+import { Wordmark } from '../../common/BrandMark/BrandMark';
+import './AuthLayout.css';
+
+interface AuthLayoutProps {
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  children: ReactNode;
+  footerSwitch?: ReactNode;
+}
+
+export function AuthLayout({ eyebrow, heading, lede, children, footerSwitch }: AuthLayoutProps) {
+  return (
+    <div className="auth-page">
+      <div className="auth-aside">
+        <Link to="/" className="auth-back">
+          <ArrowDownRight size={15} /> Explore FITVERSE
+        </Link>
+        <div className="auth-aside-content">
+          <span className="eyebrow">YOUR PRACTICE, YOUR PACE</span>
+          <h1>
+            Wellbeing is
+            <br />
+            <em>a way forward.</em>
+          </h1>
+          <p>A considered approach to movement, recovery and the habits around them.</p>
+          <div className="auth-aside-mark" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
+        <span className="auth-side-foot">FITVERSE · MEMBER EXPERIENCE</span>
+      </div>
+
+      <div className="auth-main">
+        <div className="auth-card">
+          <Link to="/dashboard" className="auth-brand">
+            <Wordmark />
+          </Link>
+          <span className="eyebrow">{eyebrow}</span>
+          <h2>{heading}</h2>
+          <p className="auth-lede">{lede}</p>
+          {children}
+          {footerSwitch}
+          <div className="auth-prototype-note">
+            <Info size={14} />
+            <span>
+              Prototype notice: these forms do not authenticate users, send reset links or store account
+              details. A real authentication backend is not connected.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
