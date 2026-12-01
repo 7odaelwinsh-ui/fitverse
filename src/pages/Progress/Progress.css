@@ -1,0 +1,278 @@
+.progress-emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+  color: var(--accent);
+}
+
+.progress-emblem span {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 690;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+}
+
+.progress-top-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 14px;
+}
+
+.progress-chart-panel,
+.goal-panel {
+  min-height: 266px;
+  padding: 19px;
+}
+
+.chart-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 133px;
+  margin: 22px 2px 0;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(25% - 1px),
+    var(--line) 25%,
+    transparent calc(25% + 1px),
+    transparent calc(50% - 1px),
+    var(--line) 50%,
+    transparent calc(50% + 1px),
+    transparent calc(75% - 1px),
+    var(--line) 75%,
+    transparent calc(75% + 1px)
+  );
+}
+
+.chart-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 5px;
+}
+
+.chart-bar-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: calc(100% - 18px);
+}
+
+.chart-bar {
+  position: relative;
+  display: block;
+  width: clamp(16px, 3vw, 30px);
+  min-height: 10%;
+  border-radius: 3px 3px 0 0;
+  background: rgba(var(--accent-rgb), 0.38);
+  transition: height 0.3s;
+}
+
+.chart-current {
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+.chart-bar small {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  color: var(--muted);
+  font-size: 7px;
+  transform: translateX(-50%);
+}
+
+.chart-label {
+  color: var(--muted);
+  font-size: 7px;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.chart-legend span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.goal-input-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 23px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.goal-input-label input {
+  width: 74px;
+  min-height: 39px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  outline: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.goal-panel > p {
+  margin: 11px 0 0;
+  font-size: 8px;
+}
+
+.activity-history {
+  margin-top: 39px;
+}
+
+.history-table {
+  border-top: 1px solid var(--line);
+}
+
+.history-header,
+.history-row {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 0.5fr 0.7fr;
+  align-items: center;
+  gap: 15px;
+}
+
+.history-header {
+  min-height: 33px;
+  color: var(--muted);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+
+.history-row {
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+  font-size: 9px;
+}
+
+.history-row > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.history-check.completed {
+  background: var(--accent);
+  color: var(--button-ink);
+}
+
+.history-check:hover {
+  color: var(--accent);
+}
+
+.history-note {
+  color: var(--muted);
+}
+
+.gentle-reminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--wash);
+  color: var(--accent);
+}
+
+.gentle-reminder svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.gentle-reminder p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.gentle-reminder b {
+  color: var(--text);
+}
+
+@media (max-width: 680px) {
+  .progress-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-chart-panel,
+  .goal-panel {
+    min-height: unset;
+    padding: 14px;
+  }
+
+  .bar-chart {
+    height: 115px;
+  }
+
+  .history-header,
+  .history-row {
+    grid-template-columns: 1.1fr 1fr 0.5fr;
+    gap: 7px;
+  }
+
+  .history-header span:last-child,
+  .history-row .history-note {
+    display: none;
+  }
+
+  .history-row {
+    font-size: 8px;
+  }
+
+  .gentle-reminder p {
+    font-size: 8px;
+  }
+}

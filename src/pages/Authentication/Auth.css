@@ -1,0 +1,229 @@
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.auth-experience-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.auth-experience-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.auth-experience-pills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.auth-exp-pill {
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.auth-exp-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.auth-exp-pill.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--button-ink);
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 640;
+}
+
+.auth-field > input,
+.auth-field > select,
+.field-input {
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 10px;
+}
+
+.auth-field > input:focus,
+.auth-field > select:focus,
+.field-input:focus-within {
+  border-color: var(--accent);
+}
+
+.auth-field input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.auth-field > select {
+  appearance: auto;
+}
+
+.auth-field > select option {
+  background: var(--bg);
+}
+
+.field-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-input svg {
+  color: var(--muted);
+}
+
+.field-input input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 10px;
+}
+
+.auth-extra-row {
+  display: flex;
+  gap: 12px;
+}
+
+.half-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.half-field input,
+.half-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.auth-login-options {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-login-options > a,
+.auth-switch a {
+  color: var(--accent);
+  font-size: 9px;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.check-label input {
+  accent-color: var(--accent);
+}
+
+.terms-check {
+  align-items: center;
+}
+
+.inline-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.terms-preview {
+  margin: -5px 0 0 21px;
+  padding: 9px;
+  border-left: 2px solid var(--accent);
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.form-error {
+  color: var(--deep);
+  font-size: 9px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+.reset-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 22px;
+}
+
+.reset-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.reset-confirm p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (max-width: 680px) {
+  .auth-extra-row {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-extra-row {
+    gap: 7px;
+  }
+}

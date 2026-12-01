@@ -1,0 +1,79 @@
+.wordmark {
+  display: inline-block;
+  font-family: "Supercharge", "Hubot Sans Variable", sans-serif;
+  font-size: 0.96em;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  transform: scaleX(1.02);
+}
+
+.wordmark-dot {
+  color: var(--accent);
+}
+
+.brand-symbol,
+.brand-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  margin-bottom: 25px;
+}
+
+.brand-symbol span,
+.brand-mark span {
+  position: absolute;
+  display: block;
+  width: 2px;
+  height: 35px;
+  border-radius: 4px;
+  background: var(--accent);
+  transform: rotate(33deg);
+}
+
+.brand-symbol span:nth-child(2),
+.brand-mark span:nth-child(2) {
+  height: 28px;
+  transform: rotate(-33deg);
+  opacity: 0.75;
+}
+
+.brand-symbol span:nth-child(3),
+.brand-mark span:nth-child(3) {
+  width: 16px;
+  height: 2px;
+  transform: translateY(4px);
+  background: var(--deep);
+}
+
+.brand-mark {
+  width: 23px;
+  height: 23px;
+  margin: 0;
+}
+
+.brand-mark span {
+  height: 21px;
+}
+
+.brand-mark span:nth-child(2) {
+  height: 17px;
+}
+
+.brand-mark span:nth-child(3) {
+  width: 10px;
+}
+
+@media (max-width: 680px) {
+  .brand-symbol {
+    margin-bottom: 16px;
+    transform: scale(0.83);
+  }
+
+  .brand-mark {
+    transform: scale(0.83);
+  }
+}
