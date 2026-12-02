@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, Info } from 'lucide-react';
-import { Wordmark } from '../../common/BrandMark/BrandMark';
+import { BrandSymbol, Wordmark } from '../../common/BrandMark/BrandMark';
 import './AuthLayout.css';
 
 interface AuthLayoutProps {
@@ -39,6 +39,7 @@ export function AuthLayout({ eyebrow, heading, lede, children, footerSwitch }: A
       <div className="auth-main">
         <div className="auth-card">
           <Link to="/" className="auth-brand">
+            <BrandSymbol variant="header" />
             <Wordmark />
           </Link>
           <span className="eyebrow">{eyebrow}</span>

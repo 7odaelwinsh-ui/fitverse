@@ -6,11 +6,17 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "vite",
+    "server": "node server/index.js",
+    "test:agent": "node server/test-agent.js",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@fontsource-variable/hubot-sans": "5.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.468.0",
     "react": "^19.1.0",

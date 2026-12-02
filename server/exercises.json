@@ -1,0 +1,344 @@
+[
+  {
+    "id": "push-up",
+    "name": "Push-Up",
+    "nameAr": "تمرين الضغط",
+    "muscle": "Chest",
+    "equipment": "none",
+    "level": "beginner",
+    "steps": [
+      "Place hands slightly wider than shoulder-width on the floor with your body in a straight line.",
+      "Brace your core and lower your chest under control until elbows reach roughly 45 degrees from your sides.",
+      "Press through your palms to return to the starting plank position without letting your hips sag."
+    ],
+    "mistakes": [
+      "Flaring elbows straight out to 90 degrees",
+      "Letting the lower back arch or hips drop",
+      "Using partial half-reps instead of controlled full range"
+    ],
+    "alternative": "Incline Push-Up (hands on a bench or sturdy wall)"
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "nameAr": "ضغط صدر بالدمبلز",
+    "muscle": "Chest",
+    "equipment": "dumbbells",
+    "level": "beginner",
+    "steps": [
+      "Lie flat on a bench with feet planted on the floor and dumbbells held just outside chest width.",
+      "Lower the weights slowly toward your mid-chest with elbows tucked slightly inward.",
+      "Press both dumbbells back up until arms are extended without locking your elbows."
+    ],
+    "mistakes": [
+      "Bouncing weights off the bottom position",
+      "Lifting feet off the floor and losing stability",
+      "Shrugging shoulders up toward your ears"
+    ],
+    "alternative": "Push-Up or Chest Press Machine"
+  },
+  {
+    "id": "cable-chest-fly",
+    "name": "Cable Chest Fly",
+    "nameAr": "تفتيح صدر بالكابل",
+    "muscle": "Chest",
+    "equipment": "cable",
+    "level": "intermediate",
+    "steps": [
+      "Set dual pulleys at chest height, step forward into a staggered stance, and hold the handles with a slight elbow bend.",
+      "Bring your hands together in a wide hugging arc in front of your lower chest.",
+      "Control the handles back out until you feel a comfortable chest stretch."
+    ],
+    "mistakes": [
+      "Bending and straightening the elbows like a press",
+      "Overstretching the shoulders too far behind the torso",
+      "Leaning forward with heavy momentum"
+    ],
+    "alternative": "Dumbbell Floor Fly"
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "nameAr": "سحب عالي للظهر",
+    "muscle": "Back",
+    "equipment": "cable",
+    "level": "beginner",
+    "steps": [
+      "Sit with thighs secured under the pad and grip the bar slightly wider than shoulder-width.",
+      "Pull your shoulder blades down and draw the bar smoothly toward your upper collarbone.",
+      "Return the bar slowly overhead until your arms are fully extended with control."
+    ],
+    "mistakes": [
+      "Leaning far backward and swinging the torso",
+      "Pulling the bar behind the neck",
+      "Shrugging shoulders instead of engaging the lats"
+    ],
+    "alternative": "Resistance Band Pulldown or Assisted Pull-Up"
+  },
+  {
+    "id": "one-arm-dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "nameAr": "تجديف بالدمبل بيد واحدة",
+    "muscle": "Back",
+    "equipment": "dumbbells",
+    "level": "beginner",
+    "steps": [
+      "Place one hand and knee on a flat bench with your spine neutral and working arm hanging straight.",
+      "Pull the dumbbell up by driving your elbow toward your hip.",
+      "Lower the weight slowly with control before switching sides."
+    ],
+    "mistakes": [
+      "Twisting the torso to heave the weight up",
+      "Rounding the lower back",
+      "Pulling straight up toward the shoulder instead of the hip"
+    ],
+    "alternative": "Seated Cable Row or Bodyweight Inverted Row"
+  },
+  {
+    "id": "superman-back-extension",
+    "name": "Superman Hold",
+    "nameAr": "تمرين سوبرمان للظهر",
+    "muscle": "Back",
+    "equipment": "none",
+    "level": "beginner",
+    "steps": [
+      "Lie face down on a mat with arms extended overhead and legs straight.",
+      "Gently lift your chest, arms, and thighs a few inches off the floor while looking down.",
+      "Pause briefly and lower with control without straining your neck."
+    ],
+    "mistakes": [
+      "Cranking the head upward and straining the neck",
+      "Hyperextending too high into lower-back discomfort",
+      "Holding your breath"
+    ],
+    "alternative": "Bird-Dog"
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "nameAr": "سكوات بوزن الجسم",
+    "muscle": "Legs",
+    "equipment": "none",
+    "level": "beginner",
+    "steps": [
+      "Stand with feet roughly shoulder-width apart and toes slightly turned out.",
+      "Push your hips back and bend your knees to lower down while keeping your chest tall and heels flat.",
+      "Drive through the whole foot to stand back up smoothly."
+    ],
+    "mistakes": [
+      "Letting knees collapse inward",
+      "Heels lifting off the floor",
+      "Rounding the upper or lower back at the bottom"
+    ],
+    "alternative": "Box Squat or Chair Sit-to-Stand"
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet Squat",
+    "nameAr": "جوبليت سكوات",
+    "muscle": "Legs",
+    "equipment": "dumbbells",
+    "level": "beginner",
+    "steps": [
+      "Hold one dumbbell vertically against your upper chest with elbows tucked down.",
+      "Sit between your hips while keeping your torso upright and feet firmly planted.",
+      "Press the floor away to stand tall without locking your knees."
+    ],
+    "mistakes": [
+      "Holding the weight too far away from the chest",
+      "Rushing the descent",
+      "Caving knees inward on the way up"
+    ],
+    "alternative": "Leg Press Machine or Bodyweight Squat"
+  },
+  {
+    "id": "barbell-back-squat",
+    "name": "Barbell Back Squat",
+    "nameAr": "سكوات بالبار",
+    "muscle": "Legs",
+    "equipment": "barbell",
+    "level": "intermediate",
+    "steps": [
+      "Rest the barbell across your upper traps inside a squat rack and step back with feet shoulder-width.",
+      "Take a deep breath into your brace and squat down until thighs are roughly parallel to the floor.",
+      "Drive upward smoothly while keeping your torso angle steady."
+    ],
+    "mistakes": [
+      "Skipping safety pins inside the rack",
+      "Excessive forward lean with hips rising faster than chest",
+      "Cutting depth inconsistent from rep to rep"
+    ],
+    "alternative": "Goblet Squat or Hack Squat Machine"
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "nameAr": "ديدليفت روماني بالدمبلز",
+    "muscle": "Legs",
+    "equipment": "dumbbells",
+    "level": "intermediate",
+    "steps": [
+      "Stand tall holding dumbbells in front of your thighs with a soft bend in your knees.",
+      "Push your hips straight back as the weights slide close down your legs until you feel a hamstring stretch.",
+      "Drive your hips forward and squeeze your glutes to return upright."
+    ],
+    "mistakes": [
+      "Squatting the knees forward instead of hinging at the hips",
+      "Rounding the lower back",
+      "Letting dumbbells drift away from the shins"
+    ],
+    "alternative": "Glute Bridge or Leg Curl Machine"
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute Bridge",
+    "nameAr": "جسر الأرداف",
+    "muscle": "Glutes",
+    "equipment": "none",
+    "level": "beginner",
+    "steps": [
+      "Lie on your back with knees bent and feet flat hip-width apart.",
+      "Press through your heels to lift your hips until shoulders, hips, and knees align.",
+      "Pause for one second at the top without arching your lower back, then lower slowly."
+    ],
+    "mistakes": [
+      "Overarching the lower back at the top",
+      "Placing feet too far forward so hamstrings take over",
+      "Rushing reps without a top pause"
+    ],
+    "alternative": "Barbell Hip Thrust"
+  },
+  {
+    "id": "dumbbell-shoulder-press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "nameAr": "ضغط كتف بالدمبلز",
+    "muscle": "Shoulders",
+    "equipment": "dumbbells",
+    "level": "beginner",
+    "steps": [
+      "Sit upright on a supportive bench holding dumbbells at ear level with palms facing forward.",
+      "Brace your core and press the weights overhead until arms are nearly straight.",
+      "Lower the dumbbells back to ear height under steady control."
+    ],
+    "mistakes": [
+      "Arching the lower back to push heavier weight",
+      "Clanging the dumbbells together overhead",
+      "Dropping weights down too fast"
+    ],
+    "alternative": "Pike Push-Up or Shoulder Press Machine"
+  },
+  {
+    "id": "pike-push-up",
+    "name": "Pike Push-Up",
+    "nameAr": "ضغط بايك للأكتاف",
+    "muscle": "Shoulders",
+    "equipment": "none",
+    "level": "intermediate",
+    "steps": [
+      "Start in a downward-dog inverted V position with hips high and hands shoulder-width apart.",
+      "Bend elbows to lower the top of your head gently forward between your hands.",
+      "Press back up to the starting pike position."
+    ],
+    "mistakes": [
+      "Letting elbows flare wide",
+      "Lowering straight down between hands instead of slightly forward",
+      "Collapsing the hips into a regular push-up"
+    ],
+    "alternative": "Seated Dumbbell Shoulder Press"
+  },
+  {
+    "id": "dumbbell-bicep-curl",
+    "name": "Dumbbell Bicep Curl",
+    "nameAr": "تمرين بايسبس بالدمبلز",
+    "muscle": "Arms",
+    "equipment": "dumbbells",
+    "level": "beginner",
+    "steps": [
+      "Stand tall holding dumbbells at your sides with palms facing forward and elbows tucked near your ribs.",
+      "Curl the weights upward by bending only at the elbows.",
+      "Lower slowly back to full extension without swinging your torso."
+    ],
+    "mistakes": [
+      "Swinging the hips and shoulders for momentum",
+      "Letting elbows drift far forward",
+      "Dropping the weights quickly on the way down"
+    ],
+    "alternative": "Cable Bicep Curl or Chin-Up (Advanced)"
+  },
+  {
+    "id": "tricep-rope-pushdown",
+    "name": "Tricep Rope Pushdown",
+    "nameAr": "تمرين ترايسبس بالكابل",
+    "muscle": "Arms",
+    "equipment": "cable",
+    "level": "beginner",
+    "steps": [
+      "Attach a rope to a high pulley, grip both ends, and pin your elbows tight at your sides.",
+      "Press the rope downward and slightly split the ends apart at the bottom.",
+      "Return smoothly until elbows reach roughly 90 degrees without letting upper arms lift."
+    ],
+    "mistakes": [
+      "Flaring elbows out or swinging shoulders forward",
+      "Leaning too heavily over the rope",
+      "Using partial range of motion"
+    ],
+    "alternative": "Bench Dips or Close-Grip Push-Up"
+  },
+  {
+    "id": "forearm-plank",
+    "name": "Forearm Plank",
+    "nameAr": "تمرين البلانك",
+    "muscle": "Core",
+    "equipment": "none",
+    "level": "beginner",
+    "steps": [
+      "Set forearms on the floor with elbows directly under shoulders and legs extended behind you.",
+      "Tighten your abs and glutes to hold a straight line from head to heels.",
+      "Breathe steadily and end the set before your lower back sags."
+    ],
+    "mistakes": [
+      "Letting hips sag toward the floor",
+      "Piking hips way too high",
+      "Holding your breath"
+    ],
+    "alternative": "Dead Bug or Kneeling Forearm Plank"
+  },
+  {
+    "id": "dead-bug",
+    "name": "Dead Bug",
+    "nameAr": "تمرين الديد باج للبطن",
+    "muscle": "Core",
+    "equipment": "none",
+    "level": "beginner",
+    "steps": [
+      "Lie on your back with arms reaching toward the ceiling and knees bent at 90 degrees above your hips.",
+      "Exhale gently to keep your core braced and lower one arm overhead while extending the opposite leg.",
+      "Return smoothly to center and switch sides with control."
+    ],
+    "mistakes": [
+      "Moving too fast without trunk control",
+      "Letting ribs flare and lower back arch off the mat",
+      "Holding your breath"
+    ],
+    "alternative": "Forearm Plank"
+  },
+  {
+    "id": "pull-up",
+    "name": "Pull-Up",
+    "nameAr": "تمرين العقلة",
+    "muscle": "Back",
+    "equipment": "bar",
+    "level": "advanced",
+    "steps": [
+      "Hang from an overhead bar with palms facing away, slightly wider than shoulder-width.",
+      "Pull your shoulder blades down and drive your chest toward the bar until your chin clears it.",
+      "Lower under full control back to a straight-arm hang."
+    ],
+    "mistakes": [
+      "Kipping or swinging the legs to get up",
+      "Half-reps that stop before full arm extension",
+      "Shrugging shoulders into the ears at the top"
+    ],
+    "alternative": "Lat Pulldown or Assisted Pull-Up Machine"
+  }
+]

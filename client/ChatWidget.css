@@ -1,0 +1,298 @@
+.coach-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  font-family: "Hubot Sans Variable", "Hubot Sans", system-ui, sans-serif;
+}
+
+.coach-panel,
+.coach-fab {
+  pointer-events: auto;
+}
+
+.coach-fab {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(150, 150, 160, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(248, 250, 252, 0.92);
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), 0 0 16px rgba(255, 255, 255, 0.06);
+  transition: all 0.35s ease;
+}
+
+.coach-fab:hover {
+  transform: translateY(-2px) scale(1.05);
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(170, 170, 182, 0.24);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), 0 0 22px rgba(255, 255, 255, 0.12);
+}
+
+/* Women section hover or active Women theme */
+.coach-widget[data-tone="women"] .coach-fab {
+  border-color: rgba(232, 135, 169, 0.72);
+  background: rgba(201, 79, 124, 0.28);
+  color: #F7C5D5;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), 0 0 24px rgba(232, 135, 169, 0.38);
+}
+
+.coach-widget[data-tone="women"] .coach-fab:hover {
+  border-color: #E887A9;
+  background: rgba(232, 135, 169, 0.38);
+  color: #FFF9FB;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44), 0 0 30px rgba(232, 135, 169, 0.52);
+}
+
+/* Men section hover or active Men theme */
+.coach-widget[data-tone="men"] .coach-fab {
+  border-color: rgba(107, 216, 253, 0.72);
+  background: rgba(2, 34, 167, 0.32);
+  color: #d5f4fe;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), 0 0 24px rgba(107, 216, 253, 0.36);
+}
+
+.coach-widget[data-tone="men"] .coach-fab:hover {
+  border-color: #6bd8fd;
+  background: rgba(107, 216, 253, 0.26);
+  color: #FFFFFF;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44), 0 0 30px rgba(107, 216, 253, 0.5);
+}
+
+.coach-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 28px));
+  height: min(540px, calc(100dvh - 104px));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(30, 32, 38, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #F8FAFC;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.coach-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.coach-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coach-avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+}
+
+.coach-title-group h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.coach-title-group span {
+  display: block;
+  color: rgba(226, 232, 240, 0.68);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.coach-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coach-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.76);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.coach-icon-btn:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.coach-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.coach-bubble {
+  max-width: 86%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.coach-bubble.is-assistant {
+  align-self: flex-start;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: #F1F5F9;
+}
+
+.coach-bubble.is-user {
+  align-self: flex-end;
+  background: rgba(248, 250, 252, 0.92);
+  color: #181A20;
+  font-weight: 560;
+}
+
+.coach-bubble.is-loading {
+  color: rgba(226, 232, 240, 0.68);
+  font-style: italic;
+}
+
+.coach-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.coach-chip {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(248, 250, 252, 0.9);
+  cursor: pointer;
+  font-size: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.coach-chip:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.11);
+  color: #FFFFFF;
+}
+
+.coach-error {
+  margin: 0 14px 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+  font-size: 11px;
+}
+
+.coach-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.coach-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.05);
+  color: #F8FAFC;
+  font-size: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.coach-form input::placeholder {
+  color: rgba(226, 232, 240, 0.5);
+}
+
+.coach-form input:focus {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.coach-send-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(248, 250, 252, 0.9);
+  color: #181A20;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.coach-send-btn:hover:not(:disabled) {
+  background: #FFFFFF;
+}
+
+.coach-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .coach-widget {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .coach-fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  .coach-panel {
+    width: calc(100vw - 32px);
+    height: min(480px, calc(100dvh - 86px));
+  }
+}
