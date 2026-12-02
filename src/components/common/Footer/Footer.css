@@ -5,10 +5,16 @@
   gap: 24px;
   min-height: 68px;
   margin-top: 60px;
-  padding: 18px max(32px, calc((100vw - 1280px) / 2));
+  padding: 18px max(92px, calc((100vw - 1280px) / 2)) 18px max(32px, calc((100vw - 1280px) / 2));
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 9px;
+}
+
+.site-footer .footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .site-footer .wordmark {
@@ -31,7 +37,7 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
-    padding: 17px;
+    padding: 17px 78px 22px 17px;
   }
 
   .site-footer > div {

@@ -92,7 +92,9 @@
 }
 
 .auth-brand {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 27px;
   font-size: 20px;
 }
@@ -176,7 +178,7 @@
   }
 
   .auth-main {
-    padding: 30px 19px;
+    padding: 30px 19px 84px;
   }
 
   .auth-card > h2 {

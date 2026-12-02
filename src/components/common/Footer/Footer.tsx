@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
-import { Wordmark } from '../BrandMark/BrandMark';
+import { BrandSymbol, Wordmark } from '../BrandMark/BrandMark';
 import './Footer.css';
 
 export function Footer() {
@@ -9,7 +9,8 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
-      <Link to={homeTarget}>
+      <Link to={homeTarget} className="footer-brand">
+        <BrandSymbol variant="header" />
         <Wordmark />
       </Link>
       <span>Train with care. Rest without guilt.</span>

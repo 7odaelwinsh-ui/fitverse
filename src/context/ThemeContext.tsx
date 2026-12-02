@@ -6,6 +6,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => storageService.getTheme());
+  const [landingHover, setLandingHover] = useState<Theme | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -18,8 +19,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       theme,
       setTheme,
       toggleTheme: () => setTheme((current) => (current === 'women' ? 'men' : 'women')),
+      landingHover,
+      setLandingHover,
     }),
-    [theme],
+    [theme, landingHover],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

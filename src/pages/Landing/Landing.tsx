@@ -1,18 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandSymbol, Wordmark } from '../../components/common/BrandMark/BrandMark';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import type { Theme } from '../../types/theme';
 import { LandingSide } from './components/LandingSide';
 import './Landing.css';
 
 export function Landing() {
   const { selectExperience } = useAuth();
+  const { setLandingHover } = useTheme();
   const navigate = useNavigate();
   const [hoveredSide, setHoveredSide] = useState<Theme | null>(null);
 
+  const handleHoverChange = (side: Theme | null) => {
+    setHoveredSide(side);
+    setLandingHover(side);
+  };
+
+  useEffect(() => {
+    return () => setLandingHover(null);
+  }, [setLandingHover]);
+
   const handleSelectExperience = (experience: Theme) => {
+    setLandingHover(null);
     selectExperience(experience);
     navigate(`/signup?experience=${experience}`);
   };
@@ -48,7 +60,7 @@ export function Landing() {
         description="Build strength on your own terms."
         ctaLabel="Explore women"
         onSelectTheme={handleSelectExperience}
-        onHoverChange={setHoveredSide}
+        onHoverChange={handleHoverChange}
       />
 
       <section className="landing-center">
@@ -89,7 +101,7 @@ export function Landing() {
         description="Build a practice that moves you forward."
         ctaLabel="Explore men"
         onSelectTheme={handleSelectExperience}
-        onHoverChange={setHoveredSide}
+        onHoverChange={handleHoverChange}
       />
     </main>
   );

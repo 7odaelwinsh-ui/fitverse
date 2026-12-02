@@ -169,6 +169,7 @@
 
 .landing-men {
   color: #d5f4fe;
+  padding-right: clamp(84px, 6vw, 108px);
 }
 
 .landing-studio-bg {
@@ -346,29 +347,18 @@
   padding: 26px 0;
 }
 
-.landing-center .brand-symbol span {
-  background: #FFFFFF;
-  transition: background-color 0.3s ease-in-out, opacity 0.3s ease-in-out;
+.landing-center .brand-symbol {
+  color: #FFFFFF;
 }
 
-.landing-center .brand-symbol span:nth-child(3) {
-  background: rgba(248, 250, 252, 0.88);
+.landing-screen[data-active="women"] .landing-center .brand-symbol {
+  color: #E887A9;
+  filter: drop-shadow(0 0 18px rgba(232, 135, 169, 0.38));
 }
 
-.landing-screen[data-active="women"] .landing-center .brand-symbol span {
-  background: #F7C5D5;
-}
-
-.landing-screen[data-active="women"] .landing-center .brand-symbol span:nth-child(3) {
-  background: #C94F7C;
-}
-
-.landing-screen[data-active="men"] .landing-center .brand-symbol span {
-  background: #d5f4fe;
-}
-
-.landing-screen[data-active="men"] .landing-center .brand-symbol span:nth-child(3) {
-  background: #6bd8fd;
+.landing-screen[data-active="men"] .landing-center .brand-symbol {
+  color: #6bd8fd;
+  filter: drop-shadow(0 0 18px rgba(107, 216, 253, 0.38));
 }
 
 .center-eyebrow {
@@ -539,6 +529,10 @@
     min-height: 270px;
     padding: 28px 24px;
     border: 0;
+  }
+
+  .landing-men {
+    padding-bottom: 84px;
   }
 
   .landing-side-label h2 {
