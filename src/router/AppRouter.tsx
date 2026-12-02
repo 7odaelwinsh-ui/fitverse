@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { ChatWidget } from '../../client/ChatWidget.jsx';
 import { ScrollToTop } from '../components/common/ScrollToTop/ScrollToTop';
 import { MainLayout } from '../components/layout/MainLayout/MainLayout';
 import { useAuth } from '../context/AuthContext';
@@ -118,7 +117,6 @@ export function AppRouter() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-      <ChatWidget />
     </BrowserRouter>
   );
 }
