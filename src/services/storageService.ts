@@ -1,4 +1,5 @@
 import type { UserSession } from '../types/auth';
+import type { CalorieProfile, LoggedFoodEntry } from '../types/nutrition';
 import type { Theme } from '../types/theme';
 
 const THEME_KEY = 'fitverse-theme';
@@ -6,6 +7,8 @@ const EXPERIENCE_KEY = 'fitverse-experience';
 const AUTH_SESSION_KEY = 'fitverse-auth-session';
 const USER_PROFILES_KEY = 'fitverse-user-profiles';
 const WORKOUT_SEARCH_KEY = 'fitverse-workout-search';
+const CALORIE_PROFILE_KEY = 'fitverse-calorie-profile';
+const NUTRITION_LOG_KEY = 'fitverse-nutrition-log';
 
 interface StoredProfile {
   name: string;
@@ -128,5 +131,61 @@ export const storageService = {
     } else {
       safeRemove(WORKOUT_SEARCH_KEY);
     }
+  },
+  getCalorieProfile(): CalorieProfile | null {
+    const raw = safeGet(CALORIE_PROFILE_KEY);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw) as Partial<CalorieProfile>;
+      if (
+        (parsed.sex === 'female' || parsed.sex === 'male') &&
+        typeof parsed.age === 'number' &&
+        typeof parsed.weightKg === 'number' &&
+        typeof parsed.heightCm === 'number' &&
+        typeof parsed.activityLevel === 'string' &&
+        typeof parsed.goal === 'string'
+      ) {
+        const heightM = Math.max(120, Math.min(230, parsed.heightCm)) / 100;
+        const fallbackIdealBmi = parsed.sex === 'male' ? 22.5 : 21.5;
+        const fallbackTarget = Math.round(fallbackIdealBmi * heightM * heightM * 10) / 10;
+        return {
+          ...parsed,
+          targetWeightKg:
+            typeof parsed.targetWeightKg === 'number' && parsed.targetWeightKg > 0
+              ? parsed.targetWeightKg
+              : fallbackTarget,
+        } as CalorieProfile;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  },
+  saveCalorieProfile(profile: CalorieProfile): void {
+    safeSet(CALORIE_PROFILE_KEY, JSON.stringify(profile));
+  },
+  getNutritionLog(dateKey: string): LoggedFoodEntry[] {
+    const raw = safeGet(NUTRITION_LOG_KEY);
+    if (!raw) return [];
+    try {
+      const map = JSON.parse(raw) as Record<string, LoggedFoodEntry[]>;
+      const dayEntries = map[dateKey];
+      return Array.isArray(dayEntries) ? dayEntries : [];
+    } catch {
+      return [];
+    }
+  },
+  saveNutritionLog(dateKey: string, entries: LoggedFoodEntry[]): void {
+    const raw = safeGet(NUTRITION_LOG_KEY);
+    let map: Record<string, LoggedFoodEntry[]> = {};
+    if (raw) {
+      try {
+        map = JSON.parse(raw) as Record<string, LoggedFoodEntry[]>;
+      } catch {
+        map = {};
+      }
+    }
+    map[dateKey] = entries;
+    safeSet(NUTRITION_LOG_KEY, JSON.stringify(map));
   },
 };

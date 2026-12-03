@@ -35,4 +35,21 @@ export interface PlannedDay {
 export type AuthMode = 'login' | 'signup' | 'forgot';
 
 export type { LoginPayload, SignupPayload, UserSession } from './auth';
+export type {
+  ActivityLevel,
+  BiologicalSex,
+  CalorieProfile,
+  CalorieStatusTone,
+  DailyCalorieStatus,
+  FoodCategory,
+  FoodItem,
+  LoggedFoodEntry,
+  MacroTargets,
+  MacroTotals,
+  MealSlot,
+  NutritionGoal,
+  ParsedFoodMatch,
+  SuggestedMeal,
+  WeightRangePosition,
+} from './nutrition';
 export type { Theme } from './theme';
