@@ -9,6 +9,7 @@
     "server": "node server/index.js",
     "test:agent": "node server/test-agent.js",
     "build": "tsc -b && vite build",
+    "start": "vite preview --host 0.0.0.0",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
