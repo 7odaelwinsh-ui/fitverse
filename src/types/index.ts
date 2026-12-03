@@ -32,9 +32,39 @@ export interface PlannedDay {
   detail: string;
 }
 
+export type SessionSource = 'plan' | 'workout' | 'manual';
+
+export interface WorkoutSession {
+  id: string;
+  date: string;
+  name: string;
+  focus: string;
+  durationMin: number;
+  source: SessionSource;
+  exerciseId?: string;
+  notes: string;
+  createdAt: string;
+}
+
+export interface SavedPlan {
+  level: TrainingLevel;
+  goal: TrainingGoal;
+  days: Weekday[];
+  equipment: string[];
+  updatedAt: string;
+}
+
+export type EnergyLevel = 'Low' | 'Steady' | 'High';
+
+export interface RecoveryCheckIn {
+  date: string;
+  energy: EnergyLevel;
+  createdAt: string;
+}
+
 export type AuthMode = 'login' | 'signup' | 'forgot';
 
-export type { LoginPayload, SignupPayload, UserSession } from './auth';
+export type { LoginPayload, ResetPasswordPayload, SignupPayload, UserSession } from './auth';
 export type {
   ActivityLevel,
   BiologicalSex,

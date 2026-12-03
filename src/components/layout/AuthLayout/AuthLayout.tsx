@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, Info } from 'lucide-react';
 import { BrandSymbol, Wordmark } from '../../common/BrandMark/BrandMark';
+import { ThemeToggle } from '../../common/ThemeToggle/ThemeToggle';
 import './AuthLayout.css';
 
 interface AuthLayoutProps {
@@ -15,6 +16,7 @@ interface AuthLayoutProps {
 export function AuthLayout({ eyebrow, heading, lede, children, footerSwitch }: AuthLayoutProps) {
   return (
     <div className="auth-page">
+      <ThemeToggle className="auth-theme-toggle" />
       <div className="auth-aside">
         <Link to="/" className="auth-back">
           <ArrowDownRight size={15} /> Explore FITVERSE
@@ -47,11 +49,11 @@ export function AuthLayout({ eyebrow, heading, lede, children, footerSwitch }: A
           <p className="auth-lede">{lede}</p>
           {children}
           {footerSwitch}
-          <div className="auth-prototype-note">
+          <div className="auth-local-note">
             <Info size={14} />
             <span>
-              Local session prototype: account details and experience preferences are persisted in
-              this browser&apos;s localStorage only. No backend server is connected.
+              Your account and activity are stored only in this browser. Clearing site data removes
+              them from this device.
             </span>
           </div>
         </div>

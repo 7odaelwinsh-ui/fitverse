@@ -32,6 +32,7 @@ export interface Exercise {
   duration: string;
   prescription: string;
   demo: DemoKind;
+  image: string;
   instructions: string[];
   mistakes: string[];
   safety: string;

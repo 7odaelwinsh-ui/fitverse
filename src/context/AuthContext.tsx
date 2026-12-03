@@ -1,6 +1,13 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createSalt, hashPassword } from '../services/authService';
 import { storageService } from '../services/storageService';
-import type { LoginPayload, SignupPayload, Theme, UserSession } from '../types';
+import type {
+  LoginPayload,
+  ResetPasswordPayload,
+  SignupPayload,
+  Theme,
+  UserSession,
+} from '../types';
 import { useTheme } from './ThemeContext';
 
 interface AuthContextValue {
@@ -8,8 +15,9 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   selectedExperience: Theme | null;
   selectExperience: (experience: Theme) => void;
-  signup: (payload: SignupPayload) => UserSession;
-  login: (payload: LoginPayload) => UserSession;
+  signup: (payload: SignupPayload) => Promise<UserSession>;
+  login: (payload: LoginPayload) => Promise<UserSession>;
+  resetPassword: (payload: ResetPasswordPayload) => Promise<void>;
   updateExperience: (experience: Theme) => void;
   logout: () => void;
 }
@@ -26,8 +34,23 @@ function deriveNameFromEmail(email: string): string {
     .join(' ');
 }
 
+function toSession(account: {
+  id: string;
+  name: string;
+  email: string;
+  experience: Theme;
+}): UserSession {
+  return {
+    id: account.id,
+    name: account.name,
+    email: account.email,
+    experience: account.experience,
+    loggedInAt: new Date().toISOString(),
+  };
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const { theme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
   const [user, setUser] = useState<UserSession | null>(() => storageService.getAuthSession());
   const [selectedExperience, setSelectedExperience] = useState<Theme | null>(
     () => storageService.getAuthSession()?.experience ?? storageService.getExperience(),
@@ -43,21 +66,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signup = useCallback(
-    ({ name, email, experience }: SignupPayload): UserSession => {
+    async ({ name, email, password, experience }: SignupPayload): Promise<UserSession> => {
       const normalizedEmail = email.trim().toLowerCase();
+      if (storageService.getAccount(normalizedEmail)) {
+        throw new Error('An account with this email already exists on this device. Log in instead.');
+      }
+
       const trimmedName = name.trim() || deriveNameFromEmail(normalizedEmail);
-      const session: UserSession = {
-        id: `usr_${Date.now()}`,
+      const passwordSalt = createSalt();
+      const passwordHash = await hashPassword(password, passwordSalt);
+      const account = {
+        id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         name: trimmedName,
         email: normalizedEmail,
         experience,
-        loggedInAt: new Date().toISOString(),
+        passwordSalt,
+        passwordHash,
+        createdAt: new Date().toISOString(),
       };
-      storageService.saveUserProfile({
-        name: trimmedName,
-        email: normalizedEmail,
-        experience,
-      });
+
+      storageService.saveAccount(account);
+      const session = toSession(account);
       storageService.setAuthSession(session);
       setUser(session);
       setSelectedExperience(experience);
@@ -68,34 +97,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const login = useCallback(
-    ({ email, experience }: LoginPayload): UserSession => {
+    async ({ email, password, experience }: LoginPayload): Promise<UserSession> => {
       const normalizedEmail = email.trim().toLowerCase();
-      const existingProfile = storageService.getUserProfile(normalizedEmail);
-      const resolvedExperience: Theme =
-        experience ?? existingProfile?.experience ?? selectedExperience ?? theme;
-      const resolvedName = existingProfile?.name ?? deriveNameFromEmail(normalizedEmail);
+      const account = storageService.getAccount(normalizedEmail);
+      if (!account) {
+        throw new Error('No account was found for this email on this device.');
+      }
 
-      const session: UserSession = {
-        id: `usr_${Date.now()}`,
-        name: resolvedName,
-        email: normalizedEmail,
-        experience: resolvedExperience,
-        loggedInAt: new Date().toISOString(),
-      };
+      const passwordHash = await hashPassword(password, account.passwordSalt);
+      if (passwordHash !== account.passwordHash) {
+        throw new Error('That password does not match this account. Try again.');
+      }
 
-      storageService.saveUserProfile({
-        name: resolvedName,
-        email: normalizedEmail,
-        experience: resolvedExperience,
-      });
+      const resolvedExperience: Theme = experience ?? account.experience;
+      const session = toSession({ ...account, experience: resolvedExperience });
       storageService.setAuthSession(session);
       setUser(session);
       setSelectedExperience(resolvedExperience);
       setTheme(resolvedExperience);
       return session;
     },
-    [selectedExperience, setTheme, theme],
+    [setTheme],
   );
+
+  const resetPassword = useCallback(async ({ email, password }: ResetPasswordPayload) => {
+    const normalizedEmail = email.trim().toLowerCase();
+    const account = storageService.getAccount(normalizedEmail);
+    if (!account) {
+      throw new Error('No account was found for this email on this device.');
+    }
+
+    const passwordSalt = createSalt();
+    const passwordHash = await hashPassword(password, passwordSalt);
+    storageService.updateAccountPassword(normalizedEmail, passwordSalt, passwordHash);
+  }, []);
 
   const updateExperience = useCallback(
     (experience: Theme) => {
@@ -106,11 +141,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!current) return null;
         const next: UserSession = { ...current, experience };
         storageService.setAuthSession(next);
-        storageService.saveUserProfile({
-          name: next.name,
-          email: next.email,
-          experience,
-        });
+        storageService.updateAccountExperience(next.email, experience);
         return next;
       });
     },
@@ -132,10 +163,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       selectExperience,
       signup,
       login,
+      resetPassword,
       updateExperience,
       logout,
     }),
-    [user, selectedExperience, selectExperience, signup, login, updateExperience, logout],
+    [user, selectedExperience, selectExperience, signup, login, resetPassword, updateExperience, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

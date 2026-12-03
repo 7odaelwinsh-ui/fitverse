@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
-import { sampleProgressSessions } from '../../../data/progress';
+import { ArrowRight, Trash2 } from 'lucide-react';
+import type { WorkoutSession } from '../../../types';
+import { formatDuration, formatSessionDate } from '../../../utils/date';
 
 interface ActivityHistoryTableProps {
-  completed: boolean[];
-  onToggleSession: (index: number) => void;
+  sessions: WorkoutSession[];
+  onDeleteSession: (sessionId: string) => void;
 }
 
-export function ActivityHistoryTable({
-  completed,
-  onToggleSession,
-}: ActivityHistoryTableProps) {
+export function ActivityHistoryTable({ sessions, onDeleteSession }: ActivityHistoryTableProps) {
   return (
     <section className="section-block activity-history">
       <div className="section-heading">
@@ -31,25 +29,30 @@ export function ActivityHistoryTable({
           <span>NOTE</span>
         </div>
 
-        {sampleProgressSessions.map((session, index) => (
-          <div className="history-row" key={session.time}>
-            <span>
-              <button
-                className={`history-check${completed[index] ? ' completed' : ''}`}
-                type="button"
-                aria-label={`${completed[index] ? 'Mark incomplete' : 'Mark complete'}: ${session.focus}`}
-                aria-pressed={completed[index]}
-                onClick={() => onToggleSession(index)}
-              >
-                {completed[index] && <Check size={11} />}
-              </button>
-              {session.time}
-            </span>
-            <span>{session.focus}</span>
-            <span>{session.duration}</span>
-            <span className="history-note">{session.note}</span>
+        {sessions.length ? (
+          sessions.map((session) => (
+            <div className="history-row" key={session.id}>
+              <span>
+                <button
+                  className="history-check history-delete"
+                  type="button"
+                  aria-label={`Remove session: ${session.name} on ${formatSessionDate(session.date)}`}
+                  onClick={() => onDeleteSession(session.id)}
+                >
+                  <Trash2 size={11} />
+                </button>
+                {formatSessionDate(session.date)} · {session.name}
+              </span>
+              <span>{session.focus || '—'}</span>
+              <span>{formatDuration(session.durationMin)}</span>
+              <span className="history-note">{session.notes || '—'}</span>
+            </div>
+          ))
+        ) : (
+          <div className="history-empty">
+            No sessions logged yet. Save a plan and log today, or add a workout from the library.
           </div>
-        ))}
+        )}
       </div>
     </section>
   );

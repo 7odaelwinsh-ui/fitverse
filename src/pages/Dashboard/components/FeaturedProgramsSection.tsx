@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Dumbbell, Footprints, MoveUpRight } from 'lucide-react';
-import { featuredProgramsData } from '../../../data/dashboard';
+import { featuredPrograms } from '../../../data/programs';
 
 const programIcons = {
   dumbbell: <Dumbbell size={18} />,
@@ -22,8 +22,12 @@ export function FeaturedProgramsSection() {
       </div>
 
       <div className="program-grid">
-        {featuredProgramsData.map((program) => (
-          <Link to="/plans" className="program-card" key={program.title}>
+        {featuredPrograms.map((program) => (
+          <Link
+            to={`/plans?program=${program.id}`}
+            className="program-card"
+            key={program.id}
+          >
             <span className="program-icon">{programIcons[program.iconKey]}</span>
             <span className="eyebrow">{program.label}</span>
             <h3>{program.title}</h3>

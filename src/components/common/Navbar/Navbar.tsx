@@ -7,6 +7,7 @@ import { primaryNavLinks } from '../../../data/navigation';
 import { useEscapeKey } from '../../../hooks/useEscapeKey';
 import { useWorkoutSearch } from '../../../hooks/useWorkoutSearch';
 import { BrandSymbol, Wordmark } from '../BrandMark/BrandMark';
+import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import './Navbar.css';
 
 export function Navbar() {
@@ -63,6 +64,7 @@ export function Navbar() {
       </nav>
 
       <div className="header-actions">
+        <ThemeToggle className="header-theme" />
         <button
           className="icon-button search-trigger"
           type="button"

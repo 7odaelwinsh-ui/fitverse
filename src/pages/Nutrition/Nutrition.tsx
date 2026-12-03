@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Sun } from 'lucide-react';
 import { PageIntro } from '../../components/shared/PageIntro/PageIntro';
-import { SampleNotice } from '../../components/shared/SampleNotice/SampleNotice';
+import { InfoNotice } from '../../components/shared/InfoNotice/InfoNotice';
+import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import {
   calculateMacroTargets,
@@ -34,17 +35,19 @@ import './NutritionCalculator.css';
 
 export function Nutrition() {
   const { theme } = useTheme();
+  const { user } = useAuth();
+  const email = user?.email ?? '';
   const themeSex: BiologicalSex = theme === 'women' ? 'female' : 'male';
   const todayKey = getTodayDateKey();
 
   const [hasCustomProfile, setHasCustomProfile] = useState<boolean>(() =>
-    Boolean(storageService.getCalorieProfile()),
+    Boolean(storageService.getCalorieProfile(email)),
   );
   const [profile, setProfile] = useState<CalorieProfile>(
-    () => storageService.getCalorieProfile() ?? getDefaultCalorieProfile(themeSex),
+    () => storageService.getCalorieProfile(email) ?? getDefaultCalorieProfile(themeSex),
   );
   const [entries, setEntries] = useState<LoggedFoodEntry[]>(() =>
-    storageService.getNutritionLog(todayKey),
+    storageService.getNutritionLog(email, todayKey),
   );
 
   // Always derive biological sex from the active Women/Men experience
@@ -72,19 +75,19 @@ export function Nutrition() {
     const normalized = { ...nextProfile, sex: themeSex };
     setHasCustomProfile(true);
     setProfile(normalized);
-    storageService.saveCalorieProfile(normalized);
+    storageService.saveCalorieProfile(email, normalized);
   };
 
   const handleResetProfile = () => {
     const defaults = getDefaultCalorieProfile(themeSex);
     setHasCustomProfile(false);
     setProfile(defaults);
-    storageService.saveCalorieProfile(defaults);
+    storageService.saveCalorieProfile(email, defaults);
   };
 
   const persistEntries = (nextEntries: LoggedFoodEntry[]) => {
     setEntries(nextEntries);
-    storageService.saveNutritionLog(todayKey, nextEntries);
+    storageService.saveNutritionLog(email, todayKey, nextEntries);
   };
 
   const handleLogMatch = (match: ParsedFoodMatch) => {
@@ -145,7 +148,7 @@ export function Nutrition() {
         }
       />
 
-      <SampleNotice text="Calculator estimates use the Mifflin-St Jeor equation and general nutrition references saved locally in this browser. Not individualized medical or dietetic advice." />
+      <InfoNotice text="Calculator estimates use the Mifflin-St Jeor equation and general nutrition references. Your profile and daily log are saved to this account on this device. Not individualized medical or dietetic advice." />
 
       <section className="nutrition-calc-shell" aria-label="Smart Calorie and Nutrition Calculator">
         <div className="nutrition-calc-top">

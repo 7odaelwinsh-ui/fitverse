@@ -2,18 +2,18 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 26px;
-  min-height: 206px;
-  padding-bottom: 32px;
+  gap: 32px;
+  min-height: 210px;
+  padding-bottom: 34px;
   border-bottom: 1px solid var(--line);
 }
 
 .page-intro h1 {
-  margin: 13px 0 11px;
-  font-size: clamp(43px, 6.1vw, 74px);
-  font-weight: 380;
-  letter-spacing: -0.075em;
-  line-height: 0.96;
+  margin: 14px 0 12px;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
 }
 
 .page-intro h1 em {
@@ -22,11 +22,11 @@
 }
 
 .page-intro p {
-  max-width: 510px;
+  max-width: 540px;
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 .theme-indicator {
@@ -35,47 +35,52 @@
   gap: 8px;
   margin-bottom: 8px;
   color: var(--muted);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: var(--text-2xs);
+  font-weight: 680;
+  letter-spacing: 0.08em;
   white-space: nowrap;
 }
 
 .status-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 13px var(--accent);
+  box-shadow: 0 0 0 4px var(--wash);
 }
 
 .tiny-divider {
   width: 1px;
-  height: 13px;
+  height: 14px;
   margin: 0 3px;
-  background: var(--line);
+  background: var(--line-strong);
 }
 
 @media (max-width: 900px) {
   .page-intro {
-    min-height: 185px;
+    min-height: 0;
+    padding-bottom: 26px;
+  }
+
+  .page-intro h1 {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
   }
 }
 
 @media (max-width: 680px) {
   .page-intro {
-    min-height: 0;
     align-items: flex-start;
-    padding-bottom: 20px;
+    gap: 16px;
+    padding-bottom: 22px;
   }
 
   .page-intro h1 {
-    font-size: clamp(42px, 12vw, 60px);
+    font-size: clamp(2.25rem, 11vw, 3rem);
   }
 
   .page-intro p {
-    max-width: 400px;
-    font-size: 10px;
+    max-width: 420px;
+    font-size: var(--text-sm);
   }
 
   .page-intro > :last-child:not(:first-child) {

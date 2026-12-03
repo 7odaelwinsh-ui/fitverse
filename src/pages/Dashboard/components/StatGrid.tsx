@@ -1,11 +1,51 @@
 import { Check, Dumbbell, HeartPulse, Timer } from 'lucide-react';
 import { MiniLabel } from '../../../components/shared/MiniLabel/MiniLabel';
+import { padTwo } from '../../../utils/helpers';
 
-export function StatGrid() {
+interface StatGridProps {
+  sessionsThisWeek: number;
+  plannedSessions: number | null;
+  activeMinutes: number;
+  activeDays: number;
+  recoveryEnergy: string | null;
+}
+
+export function StatGrid({
+  sessionsThisWeek,
+  plannedSessions,
+  activeMinutes,
+  activeDays,
+  recoveryEnergy,
+}: StatGridProps) {
+  const remaining = plannedSessions ? Math.max(0, plannedSessions - sessionsThisWeek) : null;
   const statItems = [
-    { label: 'Sessions this week', value: '03', unit: 'of 04 planned', icon: <Dumbbell size={18} />, delta: 'On your pace' },
-    { label: 'Active minutes', value: '128', unit: 'min · this week', icon: <Timer size={18} />, delta: 'Across 3 days' },
-    { label: 'Recovery check-in', value: 'Good', unit: 'Keep listening in', icon: <HeartPulse size={18} />, delta: 'Rest is training' },
+    {
+      label: 'Sessions this week',
+      value: padTwo(sessionsThisWeek),
+      unit: plannedSessions ? `of ${padTwo(plannedSessions)} planned` : 'logged this week',
+      icon: <Dumbbell size={18} />,
+      delta: plannedSessions
+        ? remaining === 0
+          ? 'This week’s plan is complete'
+          : `${remaining} session${remaining === 1 ? '' : 's'} to go`
+        : 'Build a plan to set a target',
+    },
+    {
+      label: 'Active minutes',
+      value: String(activeMinutes),
+      unit: 'min · this week',
+      icon: <Timer size={18} />,
+      delta: activeMinutes
+        ? `Across ${activeDays} active day${activeDays === 1 ? '' : 's'}`
+        : 'Your first session starts the count',
+    },
+    {
+      label: 'Recovery check-in',
+      value: recoveryEnergy ?? '—',
+      unit: recoveryEnergy ? 'noted today' : 'not checked in',
+      icon: <HeartPulse size={18} />,
+      delta: recoveryEnergy ? 'Listen to what you need' : 'A small check-in takes a moment',
+    },
   ];
 
   return (

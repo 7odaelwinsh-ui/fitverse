@@ -11,10 +11,17 @@ export interface UserSession {
 export interface SignupPayload {
   name: string;
   email: string;
+  password: string;
   experience: Theme;
 }
 
 export interface LoginPayload {
   email: string;
+  password: string;
   experience?: Theme;
+}
+
+export interface ResetPasswordPayload {
+  email: string;
+  password: string;
 }

@@ -98,11 +98,11 @@ export function PlanBuilder({
       <button className="button plan-generate" type="button" onClick={onSave}>
         {saved ? (
           <>
-            <Check size={16} /> Preferences applied
+            <Check size={16} /> Plan saved
           </>
         ) : (
           <>
-            Refresh sample week <ArrowRight size={15} />
+            Save this plan <ArrowRight size={15} />
           </>
         )}
       </button>

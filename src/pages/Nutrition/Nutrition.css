@@ -3,19 +3,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: 82px;
-  height: 82px;
+  gap: 9px;
+  width: 92px;
+  height: 92px;
   margin-bottom: 9px;
   border: 1px solid var(--line);
   border-radius: 50%;
+  background: var(--wash);
   color: var(--accent);
 }
 
 .nutrition-orbit span {
   color: var(--muted);
-  font-size: 8px;
-  font-weight: 690;
+  font-size: var(--text-2xs);
+  font-weight: 680;
   letter-spacing: 0.11em;
   line-height: 1.4;
   text-align: center;
@@ -23,30 +24,37 @@
 
 .nutrition-hero {
   display: grid;
-  grid-template-columns: 1fr 0.7fr;
-  min-height: 220px;
-  margin-top: 19px;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.7fr);
+  min-height: 240px;
+  margin-top: 22px;
   overflow: hidden;
-  background: linear-gradient(112deg, var(--wash), rgba(var(--text-rgb), 0.02));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(520px 260px at 0% 0%, var(--wash), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
 }
 
 .nutrition-hero-copy {
-  padding: 26px;
+  padding: clamp(20px, 3vw, 32px);
 }
 
 .nutrition-hero-copy h2 {
-  max-width: 390px;
-  margin: 10px 0;
-  font-size: clamp(25px, 3vw, 35px);
-  font-weight: 480;
-  letter-spacing: -0.06em;
+  max-width: 400px;
+  margin: 12px 0;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
 }
 
 .nutrition-hero-copy p {
-  max-width: 370px;
-  margin: 0 0 16px;
+  max-width: 390px;
+  margin: 0 0 18px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--text-sm);
+  line-height: 1.65;
 }
 
 .nutrition-hero-graphic {
@@ -54,41 +62,41 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 220px;
+  min-height: 240px;
   border-left: 1px solid var(--line);
 }
 
 .plate-graphic {
   position: relative;
-  width: 124px;
-  height: 124px;
+  width: 132px;
+  height: 132px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--bg);
-  box-shadow: 0 0 36px var(--glow);
+  background: var(--bg-soft);
+  box-shadow: 0 0 40px var(--glow);
 }
 
 .plate-half {
   position: absolute;
-  inset: 11px auto 11px 11px;
+  inset: 12px auto 12px 12px;
   width: 50%;
   border-radius: 80px 0 0 80px;
-  background: rgba(var(--accent-rgb), 0.52);
+  background: rgba(var(--accent-rgb), 0.5);
 }
 
 .plate-quarter {
   position: absolute;
-  top: 11px;
-  right: 11px;
+  top: 12px;
+  right: 12px;
   width: 29%;
   height: 29%;
   border-radius: 0 60px 0 0;
-  background: rgba(var(--accent-rgb), 0.21);
+  background: rgba(var(--accent-rgb), 0.2);
 }
 
 .plate-quarter.two {
   top: auto;
-  bottom: 11px;
+  bottom: 12px;
   border-radius: 0 0 60px 0;
   background: rgba(var(--text-rgb), 0.1);
 }
@@ -99,76 +107,81 @@
   left: 50%;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--bg-soft);
   color: var(--accent);
   transform: translate(-50%, -50%);
 }
 
 .plate-caption {
-  margin-top: 12px;
+  margin-top: 14px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
 }
 
 .nutrition-tiles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-  margin-top: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .info-tile {
-  min-height: 160px;
-  padding: 16px;
+  min-height: 172px;
+  padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  background: rgba(var(--text-rgb), 0.02);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
 }
 
 .tile-icon,
 .article-icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  margin-bottom: 13px;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 15px;
   border: 1px solid var(--line);
   border-radius: 50%;
+  background: var(--wash);
   color: var(--accent);
 }
 
 .info-tile .eyebrow,
 .recovery-grid .eyebrow,
 .article-card .eyebrow {
-  font-size: 7px;
+  font-size: var(--text-2xs);
 }
 
 .info-tile h3 {
-  margin: 5px 0 4px;
-  font-size: 16px;
-  font-weight: 530;
+  margin: 7px 0 5px;
+  font-size: var(--text-lg);
+  font-weight: 540;
+  letter-spacing: -0.025em;
 }
 
 .info-tile p {
   margin: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
 }
 
 .recovery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
 .recovery-grid article {
-  min-height: 163px;
-  padding: 17px 18px;
+  min-height: 176px;
+  padding: 20px 22px;
   border-right: 1px solid var(--line);
 }
 
@@ -178,66 +191,73 @@
 
 .recovery-grid article > svg {
   display: block;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
   color: var(--accent);
 }
 
 .recovery-grid h3 {
-  margin: 6px 0;
-  font-size: 15px;
-  font-weight: 530;
+  margin: 7px 0;
+  font-size: var(--text-md);
+  font-weight: 540;
+  letter-spacing: -0.02em;
 }
 
 .recovery-grid p {
   margin: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
 }
 
 .article-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .article-card {
-  min-height: 200px;
-  padding: 16px;
+  min-height: 210px;
+  padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  background: linear-gradient(150deg, var(--wash), transparent 67%);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(360px 200px at 0% 0%, var(--wash), transparent 72%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
 }
 
 .article-card h3 {
-  max-width: 225px;
-  margin: 8px 0 6px;
-  font-size: 17px;
-  font-weight: 520;
-  letter-spacing: -0.04em;
+  max-width: 235px;
+  margin: 10px 0 7px;
+  font-size: var(--text-lg);
+  font-weight: 530;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
 }
 
 .article-card p {
-  min-height: 34px;
-  margin: 0 0 13px;
+  min-height: 38px;
+  margin: 0 0 14px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
 }
 
 .article-card .text-link {
-  font-size: 9px;
+  font-size: var(--text-xs);
 }
 
 .article-readout {
-  margin-top: 12px;
-  padding: 15px;
+  margin-top: 14px;
+  padding: 18px 20px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: var(--wash);
 }
 
 .article-readout h3 {
-  margin: 5px 0;
-  font-size: 16px;
+  margin: 6px 0;
+  font-size: var(--text-md);
   font-weight: 540;
 }
 
@@ -245,29 +265,32 @@
   max-width: 730px;
   margin: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
 }
 
 .faq-section {
   display: grid;
-  grid-template-columns: 0.7fr 1.3fr;
-  gap: 34px;
-  margin-top: 47px;
-  padding-top: 26px;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 38px;
+  margin-top: 50px;
+  padding-top: 30px;
   border-top: 1px solid var(--line);
 }
 
 .faq-intro h2 {
-  margin: 8px 0;
-  font-size: 24px;
-  font-weight: 480;
+  margin: 10px 0;
+  font-size: var(--text-2xl);
+  font-weight: 500;
   letter-spacing: -0.05em;
+  line-height: 1.15;
 }
 
 .faq-intro p {
   margin: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-sm);
+  line-height: 1.65;
 }
 
 .faq-item {
@@ -278,20 +301,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
-  padding: 14px 0;
+  padding: 16px 0;
   border: 0;
   background: transparent;
   color: var(--text);
   cursor: pointer;
-  font-size: 10px;
+  font-size: var(--text-sm);
   font-weight: 620;
   text-align: left;
 }
 
 .faq-item > button svg {
+  flex: 0 0 auto;
   color: var(--muted);
-  transition: transform 0.2s;
+  transition:
+    transform var(--speed) var(--ease-out),
+    color var(--speed) var(--ease-out);
 }
 
 .faq-open > button svg {
@@ -300,10 +327,22 @@
 }
 
 .faq-item p {
-  max-width: 630px;
-  margin: -3px 28px 14px 0;
+  max-width: 640px;
+  margin: -4px 30px 16px 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .nutrition-tiles,
+  .article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .article-card:last-child {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 680px) {
@@ -312,36 +351,40 @@
   }
 
   .nutrition-hero-copy {
-    padding: 20px;
+    padding: 22px;
   }
 
   .nutrition-hero-graphic {
-    min-height: 155px;
+    min-height: 170px;
     border-top: 1px solid var(--line);
     border-left: 0;
   }
 
   .plate-graphic {
-    width: 96px;
-    height: 96px;
+    width: 104px;
+    height: 104px;
   }
 
   .plate-half {
-    inset: 8px auto 8px 8px;
+    inset: 9px auto 9px 9px;
   }
 
   .plate-quarter {
-    top: 8px;
-    right: 8px;
+    top: 9px;
+    right: 9px;
   }
 
   .plate-quarter.two {
-    bottom: 8px;
+    bottom: 9px;
   }
 
   .nutrition-tiles,
   .article-grid {
     grid-template-columns: 1fr;
+  }
+
+  .article-card:last-child {
+    grid-column: auto;
   }
 
   .info-tile {
@@ -354,7 +397,7 @@
 
   .recovery-grid article {
     min-height: unset;
-    padding: 14px;
+    padding: 16px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
@@ -364,12 +407,12 @@
   }
 
   .article-card {
-    min-height: 170px;
+    min-height: 180px;
   }
 
   .faq-section {
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 35px;
+    gap: 18px;
+    margin-top: 38px;
   }
 }

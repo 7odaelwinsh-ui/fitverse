@@ -21,7 +21,7 @@ export function WeeklyChartPanel({ weekly, max }: WeeklyChartPanelProps) {
       <div
         className="bar-chart"
         role="img"
-        aria-label="Sample chart showing sessions per week across eight weeks"
+        aria-label="Chart showing logged sessions per week across eight weeks"
       >
         {weekly.map((value, index) => (
           <div className="chart-column" key={index}>
@@ -40,7 +40,7 @@ export function WeeklyChartPanel({ weekly, max }: WeeklyChartPanelProps) {
 
       <div className="chart-legend">
         <span>
-          <i /> Sample weekly sessions
+          <i /> Weekly sessions logged
         </span>
         <span>Consistency, not a score.</span>
       </div>

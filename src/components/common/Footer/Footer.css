@@ -3,12 +3,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 68px;
-  margin-top: 60px;
-  padding: 18px max(92px, calc((100vw - 1280px) / 2)) 18px max(32px, calc((100vw - 1280px) / 2));
+  min-height: 76px;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: 20px max(100px, calc((100vw - 1280px) / 2)) 20px max(24px, calc((100vw - 1280px) / 2));
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-xs);
 }
 
 .site-footer .footer-brand {
@@ -19,29 +19,37 @@
 
 .site-footer .wordmark {
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .site-footer > div {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 .site-footer a:hover {
   color: var(--accent);
 }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
+  .site-footer {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
-    gap: 10px;
-    padding: 17px 78px 22px 17px;
+    gap: 12px;
+    padding: 22px 80px 26px 18px;
+    font-size: var(--text-2xs);
   }
 
   .site-footer > div {
     flex-wrap: wrap;
-    gap: 11px;
+    gap: 12px;
   }
 }

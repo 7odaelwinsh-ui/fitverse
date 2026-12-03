@@ -1,7 +1,17 @@
+import { useState } from 'react';
 import { PageIntro } from '../../components/shared/PageIntro/PageIntro';
-import { SampleNotice } from '../../components/shared/SampleNotice/SampleNotice';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { storageService } from '../../services/storageService';
+import { summarizeSessions } from '../../services/trackingService';
+import type { EnergyLevel, RecoveryCheckIn } from '../../types';
+import {
+  getDayName,
+  getMonthRange,
+  getTimeOfDay,
+  getTodayKey,
+  getWeekRange,
+} from '../../utils/date';
 import { ConsistencyBanner } from './components/ConsistencyBanner';
 import { FeaturedProgramsSection } from './components/FeaturedProgramsSection';
 import { QuickAccessSection } from './components/QuickAccessSection';
@@ -13,49 +23,70 @@ import './Dashboard.css';
 
 export function Dashboard() {
   const { theme } = useTheme();
-  const { user, isAuthenticated } = useAuth();
-  const firstName = user?.name.trim().split(/\s+/)[0] || 'Mahmoud';
+  const { user } = useAuth();
+  const email = user?.email ?? '';
+  const firstName = user?.name.trim().split(/\s+/)[0] || 'there';
+  const todayKey = getTodayKey();
+
+  const [plan] = useState(() => storageService.getPlan(email));
+  const [sessions] = useState(() => storageService.getSessions(email));
+  const [recovery, setRecovery] = useState<RecoveryCheckIn | null>(() =>
+    storageService.getRecoveryCheckIn(email, todayKey),
+  );
+
+  const weekRange = getWeekRange();
+  const monthRange = getMonthRange();
+  const weekSummary = summarizeSessions(sessions, weekRange.startKey, weekRange.endKey);
+  const monthSummary = summarizeSessions(sessions, monthRange.startKey, monthRange.endKey);
+
+  const handleRecovery = (energy: EnergyLevel) => {
+    const checkIn: RecoveryCheckIn = {
+      date: todayKey,
+      energy,
+      createdAt: new Date().toISOString(),
+    };
+    storageService.saveRecoveryCheckIn(email, checkIn);
+    setRecovery(checkIn);
+  };
 
   return (
     <div className="page-wrap">
       <PageIntro
-        kicker="MONDAY · YOUR SPACE"
+        kicker={`${getDayName().toUpperCase()} · YOUR SPACE`}
         title={
           <>
-            Good energy,
+            {getTimeOfDay()},
             <br />
             <em>{firstName}.</em>
           </>
         }
-        text="A steady week is built one choice at a time. Here's a gentle place to begin."
+        text="A steady week is built one choice at a time. Here is the activity you have saved so far."
         aside={
           <div className="theme-indicator">
             <span className="status-dot" />
-            {theme === 'women' ? 'WOMEN' : 'MEN'} EXPERIENCE <span className="tiny-divider" />{' '}
-            {isAuthenticated ? 'ACTIVE SESSION' : 'SAMPLE PROFILE'}
+            {theme === 'women' ? 'WOMEN' : 'MEN'} EXPERIENCE <span className="tiny-divider" /> LOCAL
+            ACCOUNT
           </div>
         }
       />
 
-      <SampleNotice
-        text={
-          isAuthenticated && user
-            ? `Signed in locally as ${user.email}. Your experience preference is saved in this browser; activity metrics remain sample previews.`
-            : 'This is a sample dashboard. Your activity is not connected to an account or saved to a server.'
-        }
+      <StatGrid
+        sessionsThisWeek={weekSummary.count}
+        plannedSessions={plan ? plan.days.length : null}
+        activeMinutes={weekSummary.minutes}
+        activeDays={weekSummary.activeDays}
+        recoveryEnergy={recovery?.energy ?? null}
       />
 
-      <StatGrid />
-
       <div className="dashboard-grid">
-        <WeekOverviewPanel />
-        <RecoveryCheckInPanel />
+        <WeekOverviewPanel plan={plan} sessions={sessions} />
+        <RecoveryCheckInPanel energy={recovery?.energy ?? null} onSelect={handleRecovery} />
       </div>
 
-      <RecommendedExercises />
+      <RecommendedExercises goal={plan?.goal ?? null} />
       <QuickAccessSection />
       <FeaturedProgramsSection />
-      <ConsistencyBanner />
+      <ConsistencyBanner sessionsThisMonth={monthSummary.count} />
     </div>
   );
 }

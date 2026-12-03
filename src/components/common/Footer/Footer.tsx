@@ -21,7 +21,7 @@ export function Footer() {
         ) : (
           <Link to="/signup">Create account</Link>
         )}
-        <span>© FITVERSE · Prototype</span>
+        <span>© FITVERSE · {new Date().getFullYear()}</span>
       </div>
     </footer>
   );

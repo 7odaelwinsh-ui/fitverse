@@ -38,6 +38,8 @@ export const exercises: Exercise[] = [
     duration: '8 min',
     prescription: '3 sets · 8–12 reps',
     demo: 'squat',
+    image:
+      'https://images.pexels.com/photos/36990296/pexels-photo-36990296/free-photo-of-female-athlete-performing-dumbbell-squats-indoors.png?cs=tinysrgb&dpr=1&w=500',
     instructions: [
       'Hold the weight close to your chest with elbows angled down.',
       'Set feet around shoulder width and brace gently through your trunk.',
@@ -58,6 +60,7 @@ export const exercises: Exercise[] = [
     duration: '7 min',
     prescription: '3 sets · 8–12 reps per side',
     demo: 'row',
+    image: 'https://images.pexels.com/photos/4853920/pexels-photo-4853920.jpeg?cs=tinysrgb&dpr=1&w=500',
     instructions: [
       'Support one hand on a stable bench and keep your spine long.',
       'Let the working arm hang beneath the shoulder.',
@@ -78,6 +81,7 @@ export const exercises: Exercise[] = [
     duration: '6 min',
     prescription: '3 sets · 6–12 reps',
     demo: 'press',
+    image: 'https://images.pexels.com/photos/4775232/pexels-photo-4775232.jpeg?cs=tinysrgb&dpr=1&w=500',
     instructions: [
       'Place hands on a secure raised surface, a little wider than your shoulders.',
       'Walk feet back and keep your head, hips, and heels aligned.',
@@ -98,6 +102,8 @@ export const exercises: Exercise[] = [
     duration: '20 min',
     prescription: '5 min easy · 6 × (1 min brisk / 1 min easy)',
     demo: 'walk',
+    image:
+      'https://images.pexels.com/photos/35444521/pexels-photo-35444521/free-photo-of-morning-walk-in-dhaka-s-ramna-park.jpeg?cs=tinysrgb&dpr=1&w=500',
     instructions: [
       'Begin with an easy five-minute warm-up.',
       'Alternate one brisk minute with one comfortable recovery minute.',
@@ -118,6 +124,7 @@ export const exercises: Exercise[] = [
     duration: '5 min',
     prescription: '2–3 sets · 6–10 slow reps per side',
     demo: 'core',
+    image: 'https://images.pexels.com/photos/6516225/pexels-photo-6516225.jpeg?h=1000&w=1500&fit=crop',
     instructions: [
       'Lie on your back with arms raised and knees bent above your hips.',
       'Exhale gently and keep your trunk steady.',
@@ -138,6 +145,7 @@ export const exercises: Exercise[] = [
     duration: '4 min',
     prescription: '3 holds · 15–40 sec',
     demo: 'plank',
+    image: 'https://images.pexels.com/photos/4047105/pexels-photo-4047105.jpeg?cs=tinysrgb&dpr=1&w=500',
     instructions: [
       'Set elbows beneath shoulders and extend your legs behind you.',
       'Press the floor away and keep a comfortable straight line through your body.',
@@ -158,6 +166,7 @@ export const exercises: Exercise[] = [
     duration: '4 min',
     prescription: '2 holds · 20–30 sec per side',
     demo: 'stretch',
+    image: 'https://images.pexels.com/photos/6453974/pexels-photo-6453974.jpeg',
     instructions: [
       'Kneel on a padded surface with one foot planted in front.',
       'Stand tall and lightly brace your abdomen.',
@@ -178,6 +187,8 @@ export const exercises: Exercise[] = [
     duration: '8 min',
     prescription: '3–5 calm rounds',
     demo: 'yoga',
+    image:
+      'https://images.pexels.com/photos/16111007/pexels-photo-16111007/free-photo-of-person-stretching-on-the-coast-at-dawn.jpeg?cs=tinysrgb&dpr=1&w=500',
     instructions: [
       'Stand comfortably and take a few easy breaths.',
       'Reach upward only as far as feels comfortable.',
@@ -198,6 +209,7 @@ export const exercises: Exercise[] = [
     duration: '6 min',
     prescription: '2–3 sets · 8–10 slow reps',
     demo: 'pilates',
+    image: 'https://images.pexels.com/photos/7928356/pexels-photo-7928356.jpeg',
     instructions: [
       'Lie on your back with knees bent and feet planted comfortably.',
       'Exhale and gently lift your hips without pushing into pain.',
@@ -218,6 +230,7 @@ export const exercises: Exercise[] = [
     duration: '12 min',
     prescription: '2 rounds · 30 sec work / 30 sec rest',
     demo: 'circuit',
+    image: 'https://images.pexels.com/photos/4803875/pexels-photo-4803875.jpeg',
     instructions: [
       'Cycle through sit-to-stands, incline push-ups, and alternating step-backs.',
       'Work at an effort that still allows controlled technique.',
@@ -225,6 +238,6 @@ export const exercises: Exercise[] = [
       'Finish with easy movement and a gradual cool-down.',
     ],
     mistakes: ['Treating the circuit as a race', 'Skipping recovery intervals', 'Using a painful range or unstable chair'],
-    safety: 'Adjust movement and pace to your needs. Rest freely; this sample circuit is not a medical prescription.',
+    safety: 'Adjust movement and pace to your needs. Rest freely; this circuit is not a medical prescription.',
   },
 ];

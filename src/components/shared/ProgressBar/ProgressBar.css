@@ -1,25 +1,25 @@
 .goal-progress {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .goal-progress-head {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-sm);
 }
 
 .goal-progress-head b {
   color: var(--accent);
-  font-weight: 620;
+  font-weight: 650;
 }
 
 .goal-track {
-  height: 5px;
-  margin-top: 8px;
+  height: 8px;
+  margin-top: 10px;
   overflow: hidden;
-  border-radius: 9px;
-  background: var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
 }
 
 .goal-track span {
@@ -27,5 +27,5 @@
   height: 100%;
   border-radius: inherit;
   background: var(--accent);
-  transition: width 0.3s;
+  transition: width 0.3s var(--ease-out);
 }

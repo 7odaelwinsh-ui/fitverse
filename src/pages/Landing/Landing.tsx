@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandSymbol, Wordmark } from '../../components/common/BrandMark/BrandMark';
+import { ThemeToggle } from '../../components/common/ThemeToggle/ThemeToggle';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import type { Theme } from '../../types/theme';
@@ -65,6 +66,7 @@ export function Landing() {
 
       <section className="landing-center">
         <nav className="landing-nav" aria-label="Account links">
+          <ThemeToggle className="landing-theme-toggle" />
           <Link to="/login">Log in</Link>
           <Link to="/signup" className="landing-signup">
             Create account <ArrowUpRight size={13} />

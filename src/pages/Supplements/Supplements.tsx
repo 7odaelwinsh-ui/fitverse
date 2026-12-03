@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { PageIntro } from '../../components/shared/PageIntro/PageIntro';
-import { SampleNotice } from '../../components/shared/SampleNotice/SampleNotice';
+import { InfoNotice } from '../../components/shared/InfoNotice/InfoNotice';
 import { SearchBar } from '../../components/shared/SearchBar/SearchBar';
 import { supplements } from '../../data/supplements';
 import { MedicalDisclaimer } from './components/MedicalDisclaimer';
@@ -44,7 +44,7 @@ export function Supplements() {
         }
       />
 
-      <SampleNotice text="Educational information only, based mainly on U.S. NIH Office of Dietary Supplements and National Academies references. It is not personal medical advice." />
+      <InfoNotice text="Educational information only, based mainly on U.S. NIH Office of Dietary Supplements and National Academies references. It is not personal medical advice." />
 
       <section className="section-block supplement-library">
         <div className="section-heading">

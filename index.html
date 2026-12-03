@@ -3,9 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#191619" />
+    <meta name="theme-color" content="#121014" />
     <meta name="description" content="FITVERSE — training, nutrition, and recovery guidance shaped around you." />
     <title>FITVERSE — Fitness &amp; Health</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('fitverse-theme') === 'men' ? 'men' : 'women';
+          var mode = localStorage.getItem('fitverse-color-mode');
+          if (mode !== 'light' && mode !== 'dark') {
+            mode = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.mode = mode;
+          document.documentElement.style.colorScheme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              mode === 'light'
+                ? theme === 'men'
+                  ? '#f5f8fa'
+                  : '#fbf7f5'
+                : theme === 'men'
+                  ? '#061118'
+                  : '#121014'
+            );
+          }
+        } catch (error) {
+          /* localStorage can be unavailable in restricted contexts */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

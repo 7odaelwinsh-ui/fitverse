@@ -1,8 +1,9 @@
 .site-shell {
   min-height: 100vh;
-  background: var(--bg);
+  background: transparent;
 }
 
 .app-main {
   min-height: calc(100vh - 145px);
+  outline: 0;
 }

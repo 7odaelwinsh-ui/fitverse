@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, LockKeyhole, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2, LockKeyhole, Mail } from 'lucide-react';
 import { AuthLayout } from '../../../components/layout/AuthLayout/AuthLayout';
 import { useAuth } from '../../../context/AuthContext';
 import { useTheme } from '../../../context/ThemeContext';
@@ -15,14 +15,17 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { theme } = useTheme();
-  const { selectedExperience, selectExperience, signup, login } = useAuth();
+  const { selectedExperience, selectExperience, signup, login, resetPassword } = useAuth();
 
   const paramExperience = parseExperience(searchParams.get('experience'));
   const resolvedExperience: Theme = paramExperience ?? selectedExperience ?? theme;
+  const nextParam = searchParams.get('next');
+  const safeNext =
+    nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : null;
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
-  const [showTerms, setShowTerms] = useState(false);
 
   useEffect(() => {
     if (paramExperience) {
@@ -41,64 +44,81 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
     mode === 'signup'
       ? 'Create your space.'
       : mode === 'forgot'
-        ? 'A reset starts here.'
+        ? 'Set a new password.'
         : 'Good to see you.';
   const submitLabel =
     mode === 'signup'
       ? 'Create account'
       : mode === 'forgot'
-        ? 'Send reset instructions'
+        ? 'Update local password'
         : 'Log in';
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
+
     const form = new FormData(event.currentTarget);
     const email = String(form.get('email') ?? '').trim();
+    const password = String(form.get('password') ?? '');
+    const confirm = String(form.get('confirm') ?? '');
 
-    if (mode === 'signup') {
-      const password = String(form.get('password') ?? '');
-      const confirm = String(form.get('confirm') ?? '');
-      if (password !== confirm) {
-        setFormError('The passwords do not match. Please check both fields.');
-        return;
-      }
-      const name = String(form.get('name') ?? '').trim();
-      setFormError('');
-      const session = signup({
-        name,
-        email,
-        experience: resolvedExperience,
-      });
-      navigate(`/${session.experience}`, { replace: true });
+    if (mode !== 'login' && password !== confirm) {
+      setFormError('The passwords do not match. Please check both fields.');
       return;
     }
 
-    if (mode === 'login') {
-      setFormError('');
-      const session = login({
-        email,
-        experience: paramExperience ?? undefined,
-      });
-      navigate(`/${session.experience}`, { replace: true });
+    if (mode !== 'login' && password.length < 8) {
+      setFormError('Use at least 8 characters for your password.');
       return;
     }
 
     setFormError('');
-    setSubmitted(true);
+    setSubmitting(true);
+
+    try {
+      if (mode === 'signup') {
+        const name = String(form.get('name') ?? '').trim();
+        const session = await signup({
+          name,
+          email,
+          password,
+          experience: resolvedExperience,
+        });
+        navigate(safeNext ?? `/${session.experience}`, { replace: true });
+        return;
+      }
+
+      if (mode === 'login') {
+        const session = await login({
+          email,
+          password,
+          experience: paramExperience ?? undefined,
+        });
+        navigate(safeNext ?? `/${session.experience}`, { replace: true });
+        return;
+      }
+
+      await resetPassword({ email, password });
+      setSubmitted(true);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : 'Something went wrong. Try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const experienceQuery = paramExperience ? `?experience=${paramExperience}` : '';
 
   const eyebrow =
     mode === 'signup' ? 'START YOUR JOURNEY' : mode === 'forgot' ? 'ACCOUNT SUPPORT' : 'WELCOME BACK';
-  const heading = submitted && mode === 'forgot' ? 'Check your inbox.' : title;
+  const heading = submitted && mode === 'forgot' ? 'Password updated.' : title;
   const lede =
     submitted && mode === 'forgot'
-      ? 'If an email service were connected, reset instructions would be sent to the address provided.'
+      ? 'Your local password has been replaced. Log in with the new password to continue.'
       : mode === 'signup'
         ? `Create a profile to enter your ${resolvedExperience === 'women' ? 'Women' : 'Men'} training experience.`
         : mode === 'forgot'
-          ? 'Enter your email address and we’ll explain the next step.'
+          ? 'Accounts live on this device. Enter your email and choose a new local password.'
           : 'Log in to continue your saved training experience.';
 
   const footerSwitch = !submitted ? (
@@ -172,24 +192,22 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             </span>
           </label>
 
-          {mode !== 'forgot' && (
-            <label className="auth-field">
-              Password
-              <span className="field-input">
-                <LockKeyhole size={16} />
-                <input
-                  type="password"
-                  name="password"
-                  minLength={8}
-                  placeholder="At least 8 characters"
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  required
-                />
-              </span>
-            </label>
-          )}
+          <label className="auth-field">
+            {mode === 'forgot' ? 'New password' : 'Password'}
+            <span className="field-input">
+              <LockKeyhole size={16} />
+              <input
+                type="password"
+                name="password"
+                minLength={8}
+                placeholder="At least 8 characters"
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                required
+              />
+            </span>
+          </label>
 
-          {mode === 'signup' && (
+          {(mode === 'signup' || mode === 'forgot') && (
             <label className="auth-field">
               Confirm password
               <input
@@ -203,57 +221,18 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             </label>
           )}
 
-          {mode === 'signup' && (
-            <div className="auth-extra-row">
-              <label className="auth-field half-field">
-                Date of birth
-                <input type="date" name="dob" required />
-              </label>
-              <label className="auth-field half-field">
-                Gender
-                <select name="gender" defaultValue="">
-                  <option value="" disabled>
-                    Select
-                  </option>
-                  <option>Woman</option>
-                  <option>Man</option>
-                  <option>Non-binary</option>
-                  <option>Prefer not to say</option>
-                </select>
-              </label>
-            </div>
-          )}
-
           {mode === 'login' && (
             <div className="auth-extra-row auth-login-options">
-              <label className="check-label">
-                <input type="checkbox" name="remember" defaultChecked /> Remember me
-              </label>
+              <span className="auth-local-hint">Stored on this device</span>
               <Link to={`/forgot-password${experienceQuery}`}>Forgot password?</Link>
             </div>
           )}
 
           {mode === 'signup' && (
-            <>
-              <label className="check-label terms-check">
-                <input type="checkbox" name="terms" required /> I agree to the{' '}
-                <button
-                  type="button"
-                  className="inline-link"
-                  aria-expanded={showTerms}
-                  aria-controls="terms-preview"
-                  onClick={() => setShowTerms((value) => !value)}
-                >
-                  terms and conditions
-                </button>
-              </label>
-              {showTerms && (
-                <p className="terms-preview" id="terms-preview">
-                  Sample terms only: this prototype stores your session locally in this browser.
-                  Replace this notice with reviewed legal terms before production launch.
-                </p>
-              )}
-            </>
+            <label className="check-label terms-check">
+              <input type="checkbox" name="terms" required /> I understand my account and activity
+              are stored only in this browser.
+            </label>
           )}
 
           {formError && (
@@ -262,18 +241,17 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             </span>
           )}
 
-          <button className="button auth-submit" type="submit">
-            {submitLabel} <ArrowRight size={16} />
+          <button className="button auth-submit" type="submit" disabled={submitting}>
+            {submitting ? 'Working…' : submitLabel} <ArrowRight size={16} />
           </button>
         </form>
       ) : (
         <div className="reset-confirm">
           <span className="reset-icon">
-            <Mail size={20} />
+            <CheckCircle2 size={20} />
           </span>
           <p>
-            This prototype does not send emails or confirm account ownership. No external email was
-            dispatched.
+            Your password was updated on this device. Use it the next time you log in.
           </p>
           <Link to={`/login${experienceQuery}`} className="button button-outline">
             Return to log in

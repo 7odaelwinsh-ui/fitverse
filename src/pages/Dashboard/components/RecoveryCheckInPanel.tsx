@@ -1,10 +1,13 @@
-import { useState } from 'react';
 import { HeartPulse } from 'lucide-react';
-import { energyLevels } from '../../../data/dashboard';
+import { energyLevels } from '../../../data/tracking';
+import type { EnergyLevel } from '../../../types';
 
-export function RecoveryCheckInPanel() {
-  const [energy, setEnergy] = useState('');
+interface RecoveryCheckInPanelProps {
+  energy: EnergyLevel | null;
+  onSelect: (energy: EnergyLevel) => void;
+}
 
+export function RecoveryCheckInPanel({ energy, onSelect }: RecoveryCheckInPanelProps) {
   return (
     <section className="panel recovery-panel">
       <div className="panel-heading">
@@ -26,7 +29,7 @@ export function RecoveryCheckInPanel() {
             key={item}
             className={energy === item ? 'energy-selected' : ''}
             aria-pressed={energy === item}
-            onClick={() => setEnergy(item)}
+            onClick={() => onSelect(item)}
           >
             {item}
             {energy === item ? ' · noted' : ''}
@@ -36,8 +39,8 @@ export function RecoveryCheckInPanel() {
 
       <small className="muted">
         {energy
-          ? `Check-in: ${energy.toLowerCase()} · preview only`
-          : 'This check-in is only shown in this preview.'}
+          ? `Today's check-in: ${energy.toLowerCase()}. Saved to this device.`
+          : 'Choose what feels closest. You can change it anytime today.'}
       </small>
     </section>
   );

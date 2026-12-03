@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Activity, ArrowUpRight, Clock3, Play } from 'lucide-react';
 import type { Exercise } from '../../../types/exercise';
 
@@ -7,13 +8,28 @@ interface ExerciseCardProps {
 }
 
 export function ExerciseCard({ exercise, onOpen }: ExerciseCardProps) {
+  const [imgError, setImgError] = useState(false);
+  const showImage = Boolean(exercise.image) && !imgError;
+
   return (
     <button type="button" className="exercise-card" onClick={() => onOpen(exercise)}>
-      <div className={`exercise-art art-${exercise.demo}`}>
-        <span className="art-orbit" />
-        <span className="art-icon">
-          <Activity size={24} />
-        </span>
+      <div className={`exercise-art art-${exercise.demo}${showImage ? ' has-image' : ''}`}>
+        {showImage ? (
+          <img
+            className="exercise-art-img"
+            src={exercise.image}
+            alt={`${exercise.name} demonstration`}
+            loading="lazy"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <>
+            <span className="art-orbit" />
+            <span className="art-icon">
+              <Activity size={24} />
+            </span>
+          </>
+        )}
         <span className="art-play">
           <Play size={11} fill="currentColor" />
         </span>

@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Dumbbell, RotateCcw, Search } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { PageIntro } from '../../components/shared/PageIntro/PageIntro';
-import { SampleNotice } from '../../components/shared/SampleNotice/SampleNotice';
+import { InfoNotice } from '../../components/shared/InfoNotice/InfoNotice';
 import { SearchBar } from '../../components/shared/SearchBar/SearchBar';
 import { categories, exercises, type Exercise } from '../../data/exercises';
 import { useWorkoutSearch } from '../../hooks/useWorkoutSearch';
@@ -13,8 +14,19 @@ import './Workouts.css';
 
 export function Workouts() {
   const { query, setQuery } = useWorkoutSearch();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [category, setCategory] = useState<(typeof categories)[number]>('All');
   const [selected, setSelected] = useState<Exercise | null>(null);
+
+  useEffect(() => {
+    const exerciseId = searchParams.get('exercise');
+    if (!exerciseId) return;
+    const match = exercises.find((item) => item.id === exerciseId);
+    if (match) setSelected(match);
+    const next = new URLSearchParams(searchParams);
+    next.delete('exercise');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const filtered = useMemo(
     () =>
@@ -53,7 +65,7 @@ export function Workouts() {
         }
       />
 
-      <SampleNotice text="Sample demonstrations are animated coaching cues, not diagnostic or individualized instruction." />
+      <InfoNotice text="Movement guides are illustrative coaching cues, not diagnostic or individualized instruction. Stop if anything feels sharp or unsafe." />
 
       <div className="library-tools">
         <SearchBar

@@ -22,5 +22,3 @@ export const baseWeekSessions: string[] = [
   'Easy walk',
   'Rest & recover',
 ];
-
-export const sampleTrainingHistory: string[] = ['Mon · Strength', 'Wed · Walk', 'Fri · Core'];

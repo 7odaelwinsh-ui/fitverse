@@ -1,23 +1,46 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { BarChart3, HeartPulse } from 'lucide-react';
 import { PageIntro } from '../../components/shared/PageIntro/PageIntro';
-import { SampleNotice } from '../../components/shared/SampleNotice/SampleNotice';
-import { baselineWeeklySessions } from '../../data/progress';
+import { useAuth } from '../../context/AuthContext';
+import { storageService } from '../../services/storageService';
+import { summarizeSessions } from '../../services/trackingService';
+import { getLastWeekRanges, getWeekRange } from '../../utils/date';
 import { ActivityHistoryTable } from './components/ActivityHistoryTable';
 import { PersonalGoalPanel } from './components/PersonalGoalPanel';
 import { WeeklyChartPanel } from './components/WeeklyChartPanel';
 import './Progress.css';
 
 export function Progress() {
-  const [goal, setGoal] = useState(4);
-  const [completed, setCompleted] = useState([true, true, true]);
+  const { user } = useAuth();
+  const email = user?.email ?? '';
 
-  const completedCount = completed.filter(Boolean).length;
-  const weekly = [...baselineWeeklySessions, completedCount];
-  const max = Math.max(goal, ...weekly);
+  const [sessions, setSessions] = useState(() => storageService.getSessions(email));
+  const [goal, setGoal] = useState(() => storageService.getWeeklyGoal(email));
 
-  const handleToggleSession = (index: number) => {
-    setCompleted((values) => values.map((value, i) => (i === index ? !value : value)));
+  const weekRanges = useMemo(() => getLastWeekRanges(8), []);
+  const weekly = useMemo(
+    () =>
+      weekRanges.map(
+        (range) => summarizeSessions(sessions, range.startKey, range.endKey).count,
+      ),
+    [weekRanges, sessions],
+  );
+
+  const currentWeek = getWeekRange();
+  const completedCount = summarizeSessions(
+    sessions,
+    currentWeek.startKey,
+    currentWeek.endKey,
+  ).count;
+  const max = Math.max(1, goal, ...weekly);
+
+  const handleGoalChange = (nextGoal: number) => {
+    setGoal(nextGoal);
+    storageService.setWeeklyGoal(email, nextGoal);
+  };
+
+  const handleDeleteSession = (sessionId: string) => {
+    setSessions(storageService.deleteSession(email, sessionId));
   };
 
   return (
@@ -44,14 +67,16 @@ export function Progress() {
         }
       />
 
-      <SampleNotice text="These charts and session records are sample data. They are not saved or connected to a personal account." />
-
       <div className="progress-top-grid">
         <WeeklyChartPanel weekly={weekly} max={max} />
-        <PersonalGoalPanel goal={goal} completedCount={completedCount} onGoalChange={setGoal} />
+        <PersonalGoalPanel
+          goal={goal}
+          completedCount={completedCount}
+          onGoalChange={handleGoalChange}
+        />
       </div>
 
-      <ActivityHistoryTable completed={completed} onToggleSession={handleToggleSession} />
+      <ActivityHistoryTable sessions={sessions} onDeleteSession={handleDeleteSession} />
 
       <div className="gentle-reminder">
         <HeartPulse size={17} />

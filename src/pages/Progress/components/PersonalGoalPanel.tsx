@@ -36,7 +36,7 @@ export function PersonalGoalPanel({
         />
       </label>
 
-      <ProgressBar label="Sample week" current={completedCount} target={goal} />
+      <ProgressBar label="This week" current={completedCount} target={goal} />
 
       <p className="muted">It’s okay to change your goal, pause, or begin again.</p>
     </section>
