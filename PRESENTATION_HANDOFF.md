@@ -1,195 +1,237 @@
-# FITVERSE — Project Overview & Presentation Handoff
+# FITVERSE — Presentation Handoff for Claude
 
-> **Purpose of this document:** A complete, code-verified brief for building a project presentation deck. Every feature, number, safety rule, color token, and architectural detail below is grounded directly in the FITVERSE codebase.
+> **Purpose.** This file is a complete, code-verified brief so **Claude can build a presentation deck** about FITVERSE.
+> **Task for Claude:** create a clear, well-structured presentation (slides) covering (1) **the main problem**, (2) **how FITVERSE solves it**, (3) **all features**, (4) **the AI agent**, and (5) **what was used** (tech stack, data, deployment, verification). Everything below is grounded in the actual codebase in this repository; keep claims honest and match slide styling to the design tokens in §9. A suggested 11-slide outline is in §11. This brief **supersedes** any earlier version of this file.
 
----
-
-## 1. Executive Summary (The Elevator Pitch)
-
-**FITVERSE** is a bilingual-aware (English & Egyptian Arabic), responsive fitness, nutrition, and supplement-literacy web platform paired with **Coach Bot**, a tool-calling AI exercise assistant.
-
-Instead of overwhelming beginners with extreme body-transformation hype, fragmented workouts, or unsafe AI guesses, FITVERSE combines:
-- **Two tailored visual & personalizable experiences** (**Women** and **Men**, plus **Light** and **Dark** color modes) inside one unified application.
-- **Practical movement & planning tools** (10 interactive workout cards with exercise photography and animated motion cues, plus a customizable weekly schedule builder that respects rest days).
-- **Safe, culturally aware nutrition tooling** (a Mifflin-St Jeor calorie/macro calculator anchored to healthy BMI weight ranges, and a plain-language food logger supporting both Western staples and Egyptian/Middle Eastern dishes).
-- **Evidence-led supplement literacy** (9 supplement briefs backed by U.S. NIH Office of Dietary Supplements and National Academies references, distinguishing RDA, AI, and UL without prescribing doses).
-- **A strictly grounded AI assistant (Coach Bot)** powered by Claude (`@anthropic-ai/sdk`) with deterministic code tools, bilingual support, prompt-injection defense, and mandatory medical safety hand-offs.
+- **Product:** FITVERSE — a responsive **fitness, nutrition, and supplement-literacy web app** with a **grounded AI exercise assistant**.
+- **Motto / tone:** *"Find your rhythm. Make it yours."* · **"Steady over extreme."** · non-judgmental, rest-friendly, evidence-led, honest about prototype limits.
+- **Repo:** `D:\New folder\fitverse-main\fitverse-main` · **origin** `https://github.com/7odaelwinsh-ui/fitverse.git` · **branch `main`** (all edits committed & pushed) · build `npm run build` passes.
+- **Local run:** `npm run dev` (port `3000`, `PORT` env honored) · `npm run build && npm run start` (Vite preview + mounted API) · `npm run test:agent`.
 
 ---
 
-## 2. The Main Problem We Are Solving
+## 1. The Main Problem
 
-Modern fitness websites and AI fitness bots fail everyday users—especially beginners and regional (Egyptian / Arabic-speaking) audiences—in **five interconnected ways**:
+**People who want to get healthier are failed by a scattered, unsafe, one-size-fits-all fitness ecosystem.**
 
-1. **Overwhelming, Extreme, and Comparison-Driven Fitness Culture**
-   - Most fitness apps push aggressive deficits, rigid daily streaks, and physique comparisons that discourage beginners and cause burnout or unhealthy habits.
-   - Users need a calmer framework built around **consistency, rest days, and sustainable effort** ("steady over extreme").
+Specifically, FITVERSE addresses **five interconnected problems**:
 
-2. **Disconnected Tools Without Safety Guardrails**
-   - Users jump between one site for exercises, another for calorie math, another for supplement claims, and a generic chatbot for questions—losing context and encountering contradictory advice.
-   - Generic calorie calculators naively multiply extreme body weights or allow unsafe ultra-low calorie targets.
-
-3. **Lack of Culturally Relevant Nutrition Tracking**
-   - Most nutrition loggers assume Western diets and rigid gram entries, making it tedious to log everyday regional meals like **Egyptian Koshari, Ful Medames, Taameya/Falafel, Baladi Bread, Areesh cheese, or Chicken Shawarma** using natural phrases like `"2 boiled eggs"` or `"150g grilled chicken breast"` or Arabic names.
-
-4. **Supplement Hype vs. Scientific Context**
-   - Commercial fitness platforms sell supplements with exaggerated claims while hiding upper intake limits (UL), medication interactions, or cases where no official upper limit or dietary intake target exists.
-
-5. **Unreliable & Unsafe AI Chatbots ("Hallucination Risk")**
-   - Unconstrained LLM chatbots frequently invent exercises, fabricate gym prices/locations, fail in Egyptian Arabic, fall for prompt injection, or—worst of all—recommend workouts to users who report **sharp pain, injury, pregnancy, or medical conditions**.
+1. **Extreme, comparison-driven fitness culture → burnout.**
+   Most apps push aggressive deficits, rigid daily streaks, and physique comparison, which discourages beginners and harms retention. Users need **sustainable consistency, rest days, and recovery-aware progress** ("steady over extreme"), not shaming.
+2. **Disconnected, unsafe tools.**
+   Workouts, calorie math, and supplement claims live in separate apps; generic chatbots contradict them. Worse, naive calculators inflate targets for very high body weights or allow **unsafe ultra-low calories**. FITVERSE unifies tools **and** applies safety math.
+3. **No culturally relevant nutrition.**
+   Most loggers assume Western diets and rigid gram entry, making everyday meals hard to track — especially for **Egyptian / Arabic-speaking users** (Koshari, Ful, Taameya, Baladi bread, Shawarma, Qarish…). FITVERSE parses **natural language**, supports **Arabic aliases**, and includes regional dishes.
+4. **Supplement misinformation.**
+   Sellers exaggerate benefits and hide **upper limits (UL)**, interactions, and gaps in evidence. FITVERSE separates **RDA / AI / UL**, states when **no UL is established**, cites **NIH ODS / National Academies**, and says *food first* — not prescribing doses.
+5. **Unsafe, hallucinating AI fitness bots.**
+   Unconstrained LLMs invent exercises, fabricate prices/locations, fail in Egyptian Arabic, fall for **prompt injection**, and — worst — give workouts to people reporting **pain, injury, pregnancy, or medical conditions**. FITVERSE's **Coach Bot** is grounded in a verified library, uses deterministic code tools, defends against injection, and **hands off to a clinician**.
 
 ---
 
-## 3. How FITVERSE Solves It (Core Solution & Pillars)
+## 2. How FITVERSE Solves It
 
-| Problem | FITVERSE Solution |
+| Problem | FITVERSE solution |
 | :--- | :--- |
-| Burnout & toxic comparison | Rest-day-aware **Training Planner** & non-judgmental **Progress Tracker** centered on consistency and recovery check-ins. |
-| Unsafe calorie & macro targets | **Mifflin-St Jeor Calculator** anchored to BMI-healthy reference weights with hard calorie floors (`1200 kcal` women / `1500 kcal` men) and clear guidance notes. |
-| Tedious / Western-only food logging | **Natural-language Food Logger** parsing fractions, quantities, grams, English aliases, and Arabic terms across 31 curated foods (including 7 Egyptian/Middle Eastern dishes). |
-| Supplement misinformation | **Evidence-Led Supplements Center** covering 9 topics with NIH ODS & National Academies citations, explicitly separating RDA, AI, UL, and "no UL established." |
-| Hallucinating fitness AI | **Coach Bot Agent** (`Receive → Think → Act → Observe`) constrained to a verified 18-exercise JSON library (`server/exercises.json`), deterministic planner code, prompt-injection defense, and clinical hand-offs. |
-| Generic one-size branding | **Split-screen dual-theme experience** switching seamlessly between **Women** and **Men** aesthetics without page reloads. |
+| Burnout & toxic comparison | Rest-day-aware **Training Planner**; non-judgmental **Progress Tracker** on consistency + recovery; gentle reminders. |
+| Scattered tools | One unified app: movement library + planner + nutrition + supplements + progress + AI. |
+| Unsafe calorie/macro targets | **Mifflin-St Jeor**, BMI-healthy anchoring, calorie floors (**1200 kcal women / 1500 kcal men**), clear guidance notes. |
+| Tedious / Western-only logging | **Natural-language Food Logger** (fractions, word-numbers, grams, English + **Arabic** aliases) over **31 curated foods** incl. **7 Egyptian/Middle-Eastern dishes**. |
+| Supplement hype | **Evidence-Led Supplements Center**, 9 topics, official references, **RDA/AI/UL** distinctions, cautions + interactions. |
+| Hallucinating fitness AI | **Coach Bot**: `Receive → Think → Act → Observe`, **3 deterministic tools**, verified **18-exercise bilingual JSON**, injection defense, **medical hand-off**, **zero-key local fallback**. |
+| One-size branding | **Dual experience**: **Women** + **Men** themes **and** **Light + Dark** modes, persisted, no reloads. |
+| No persistence / fake demo | **Real device-local accounts + saved activity** in `localStorage`; **no mock/sample data**; nothing leaves the device. |
+
+**Core principle:** *honesty + safety over hype* — every claim is labeled; safe math over naive math; grounded AI over free-generated advice; real saved data over demo data; transparent prototype boundaries.
 
 ---
 
-## 4. Complete Feature Breakdown (Page by Page)
+## 3. Product Reality (What's Actually Built)
 
-### 4.1 Split-Screen Landing Page (`/`)
-- **File:** `src/pages/Landing/Landing.tsx`
-- **Concept:** A balanced 3-zone entry screen with **WOMEN** on the left (`"Build strength on your own terms"`), **FITVERSE** brand identity in the center over an ambient looping video (`public/hero-bg.mp4`), and **MEN** on the right (`"Build a practice that moves you forward"`).
-- **Interaction:** Hovering either side dynamically shifts the ambient glow (`landingHover`); selecting **Explore women** or **Explore men** sets the active experience theme and routes to `/signup?experience=...`.
-
-### 4.2 Personalized Dashboard (`/dashboard`, `/women`, `/men`)
-- **File:** `src/pages/Dashboard/Dashboard.tsx`
-- **Features:**
-  - Personalized greeting using the active local session name (or sample profile), active experience badge (`WOMEN` / `MEN` + `ACTIVE SESSION` / `SAMPLE PROFILE`), and honest `SampleNotice` banner.
-  - **Stat Grid** (`StatGrid`), **Week Overview Panel** (`WeekOverviewPanel` showing active/open/rest days), and interactive **Recovery Check-In Panel** (`RecoveryCheckInPanel` with `Low / Steady / High` energy selector).
-  - **Recommended Exercises** (top 3 movements linking to `/workouts`), **Quick Access** cards, **Featured Programs** (*Strength foundations* 4 wks, *Mobility reset* 3 wks, *Energy & rhythm* 3 wks), and a **Consistency Banner**.
-
-### 4.3 Movement & Exercise Library (`/workouts`)
-- **Files:** `src/pages/Workouts/Workouts.tsx`, `src/data/exercises.ts`, `src/pages/Workouts/components/ExerciseCard.tsx`, `src/pages/Workouts/components/ExerciseDetailsModal.tsx`
-- **Features:**
-  - **10 curated movements** across **7 categories**: `Strength`, `Cardio`, `Core`, `Flexibility`, `Yoga`, `Pilates`, `Full body` (+ `All`).
-  - Live keyword search (synced with navbar search via `useWorkoutSearch` + `localStorage`) across exercise names, descriptions, and target muscles.
-  - **Visual Exercise Cards:** Each card displays a curated Pexels exercise photograph with a gradient scrim, duration pill, play indicator, category badge, difficulty level, and target muscles (with automatic fallback to animated geometric orbit art if an image fails to load).
-  - **Interactive Exercise Details Modal:** Opens on card click with an animated Framer Motion movement cue (`demoMotion`), step-by-step numbered instructions, 3 coaching phases (*Set up*, *Move with control*, *Reset & breathe*), targeted muscles, equipment, common mistakes, safety precautions, and suggested sets/reps/duration.
-
-### 4.4 Personalized Training Planner (`/plans`)
-- **Files:** `src/pages/Plans/Plans.tsx`, `src/services/plannerService.ts`
-- **Features:**
-  - Interactive customization by **Experience Level** (`Beginner`, `Intermediate`, `Advanced`), **Goal** (`Build strength`, `Move with ease`, `Feel more energized`, `Build a steady routine`), **Active Days** (`Mon`–`Sun` toggle), and **Available Equipment** (`Dumbbells`, `Mat`, etc.).
-  - Generates a 7-day weekly schedule dynamically in code (`buildWeeklySchedule`), explicitly inserting **Rest day** slots on unselected days so recovery is built into the week.
-  - Includes a **Training History** section and clear browser-preview notice.
-
-### 4.5 Smart Calorie, Macro & Nutrition Hub (`/nutrition`)
-- **Files:** `src/pages/Nutrition/Nutrition.tsx`, `src/services/nutritionService.ts`, `src/data/foods.ts`
-- **Key Mechanics:**
-  - **Mifflin-St Jeor Calculator:** Automatically syncs biological sex with the active `Women` (`female`) / `Men` (`male`) experience, supports 5 activity levels (`1.2` Sedentary to `1.9` Athlete) and 3 goals (`fat_loss` −450 kcal, `maintain`, `muscle_gain` lean surplus).
-  - **Health-Anchored Safety Math:** Calculates a healthy BMI weight range (`18.5–24.9`, or `20.0–26.0` for age 65+), anchors BMR/macro calculations to a healthy reference weight so excess weight does not inflate calorie/protein targets, and enforces daily calorie floors (`1200 kcal` female / `1500 kcal` male).
-  - **Plain-Language Food Logger:** Parses natural-language entries including numbers, word numbers (`half`, `two`, etc.), fractions (`1/2 cup rice`), and gram weights (`150g grilled chicken breast`) against **31 foods** across **5 categories** (`Fitness & Protein`, `Everyday Staples`, `Egyptian & Middle Eastern`, `Fast Food`, `Snacks & Fruit`), supporting both English and Arabic aliases (e.g., `كشري`, `فول`, `طعمية`, `شاورما`, `عيش بلدي`, `جبنة قريش`).
-  - **Daily Macro Summary & Meal Suggestions:** Real-time calorie/protein/carb/fat progress bars, editable logged quantities, one-click meal suggestions tailored to remaining calories, plus educational modules on nutrients, hydration, recovery/sleep, health notes, and nutrition FAQ.
-  - Persists profile and daily food logs in browser `localStorage` (`fitverse-calorie-profile`, `fitverse-nutrition-log`).
-
-### 4.6 Evidence-Led Supplements Center (`/supplements`)
-- **Files:** `src/pages/Supplements/Supplements.tsx`, `src/data/supplements.ts`
-- **Topics Covered (9):** `Creatine`, `Whey Protein`, `Vitamin D`, `Vitamin B12`, `Omega-3`, `Magnesium`, `Zinc`, `Electrolytes`, `Calcium`.
-- **Medical & Scientific Safeguards:**
-  - Each entry covers summary, supported vs. uncertain evidence, potential uses, official reference values (**RDA**, **AI**, **UL**—explicitly stating when no UL is established, e.g., Creatine & Vitamin B12), food sources, cautions, drug/condition interactions, and clickable **NIH ODS / National Academies / PMC / NCCIH / MedlinePlus** citations.
-  - Emphasizes **"Food First · Evidence Led"** and advises consulting a qualified clinician (especially for minors, pregnancy/lactation, kidney/medical conditions, or medications).
-
-### 4.7 Non-Toxic Progress Tracker (`/progress`)
-- **Files:** `src/pages/Progress/Progress.tsx`, `src/data/progress.ts`
-- **Features:**
-  - Weekly bar chart (`WeeklyChartPanel`) tracking sessions across recent weeks plus the current week.
-  - Adjustable personal weekly session goal (`PersonalGoalPanel`) and interactive session completion checkboxes (`ActivityHistoryTable`) showing immediate visual feedback without body-weight shaming or extreme streak pressure.
-  - Explicit reminder banner: *"Rest and missed sessions are a normal part of life. A tracker is a tool for noticing patterns, not judging yourself."*
-
-### 4.8 Prototype Authentication Flow (`/login`, `/signup`, `/forgot-password`)
-- **Files:** `src/pages/Authentication/components/AuthScreen.tsx`, `src/context/AuthContext.tsx`, `src/services/storageService.ts`
-- **Features:**
-  - Theme-aware Sign Up, Login, and Forgot Password views (also accessible at `/auth/*` aliases) with password-match validation, terms modal, and Women/Men experience selection.
-  - Honestly disclosed as a **browser-local prototype** (`localStorage` keys `fitverse-auth-session` and `fitverse-user-profiles`)—no backend database or real password-reset email server is connected.
+- **Frontend-only React SPA**; **no backend database**; **no server-side accounts**. Everything user-specific persists in **browser `localStorage`**, **namespaced per account email**. "On this device" only — clearing site data deletes it; it doesn't sync across devices.
+- **Authentication is real but device-local** (see §4.3): per-email accounts, **salted + multi-round SHA-256 password hashing**, verification, duplicate protection, **protected routes**, and a **real local password reset** (sets a new password; **no email is sent**, no external identity provider).
+- **All pages are dynamic**; **demo/sample/mock data removed** (`SampleNotice`, `src/data/dashboard.ts`, `src/data/progress.ts`, `sampleTrainingHistory`, `sampleProgressSessions`, `baselineWeeklySessions`, `weekPreviewDays`, `featuredProgramsData`, sample history…). **`SampleNotice` → `InfoNotice`.** The **third-party Botpress chat bubble is left untouched.**
+- **Content databases are real app content, not mocks:** exercises, foods, supplements (`src/data/`, `server/exercises.json`).
+- **Verified:** `npm run build` (`tsc -b && vite build`) passes; headless-Chrome end-to-end QA **28/28**; `npm run test:agent` suite; responsive QA at **320/390/768/1024/1440** across Women/Men × Light/Dark, no horizontal overflow.
 
 ---
 
-## 5. AI & Backend Architecture (Coach Bot + Webchat)
+## 4. Complete Feature Breakdown (Page by Page, Current State)
 
-The repository contains both an **embedded Botpress webchat** in `index.html` and a **custom full-stack AI Agent backend & widget** (**Coach Bot**) designed for grounded, tool-calling exercise guidance:
+### 4.1 Split-Screen Landing (`/`, public)
+`src/pages/Landing/Landing.tsx`. 3-zone entry: **WOMEN** left, **FITVERSE** center over ambient looping `public/hero-bg.mp4`, **MEN** right. Hover shifts glow. **Explore Women / Explore Men** selects experience and routes to `/signup?experience=…`. Public; signed-in users go to their dashboard.
 
-### 5.1 Agent Loop & Tools (`server/agent.js`, `server/tools.js`)
-- **Model:** Anthropic Claude (`claude-sonnet-4-20250514` default via `@anthropic-ai/sdk`).
-- **Execution Loop:** `Receive → Think → Act → Observe` (capped at `MAX_STEPS = 5` iterations).
-- **3 Deterministic Code Tools:**
-  1. `search_exercises`: Filters the **18 verified bilingual exercises** in `server/exercises.json` by muscle group (supporting English & Arabic aliases like `صدر`, `ظهر`, `رجل`, `بطن`), equipment (`none`, `gym`, or specific gear), and difficulty (`beginner`, `intermediate`, `advanced`).
-  2. `generate_workout_plan`: Deterministically constructs a 2-to-5-day split in code (`Full Body`, `Push/Pull/Legs`, `Upper/Lower`, or 5-day split) using only verified `exercises.json` entries and goal-based prescriptions (`strength`, `muscle`, `fat_loss`, `fitness`).
-  3. `create_plan_request`: Creates a **simulated demo follow-up confirmation** (`status: 'confirmed_demo'`, label: `'Demo request - not a real booking'`)—only after the user explicitly confirms both their name and plan summary.
-- **Zero-Key Deterministic Fallback (`server/localFallback.js`):** When `ANTHROPIC_API_KEY` is absent, the backend automatically runs a rule-based local fallback enforcing the exact same tools, bilingual support, scope boundaries, injection defense, and safety hand-offs.
+### 4.2 Routing & Access
+`src/router/AppRouter.tsx`. **Protected** `MainLayout` routes: `/women`, `/men`, `/dashboard`, `/workouts`, `/plans`, `/nutrition`, `/supplements`, `/progress`. Unauthenticated → `/login?next=<path>`; safe `next` (same-origin) honored after auth. Guest-only `/login`, `/signup`, `/forgot-password` (+ `/auth/*` aliases). `/women` `/men` set experience. `/dashboard` → `/women` or `/men`. `/` root. `*` → `NotFound`. `/plans?program=<id>`, `/workouts?exercise=<id>` supported.
 
-### 5.2 Safety, Grounding & Security Controls (`server/index.js`, `server/systemPrompt.js`)
-- **6-Part Grounded System Prompt:** Defines Role, Goal, Tone/Language (English + Egyptian Arabic, max 3 options per suggestion), Scope, Strict Grounding Rules, and Safety/Injection Defense.
-- **Medical Safety Hand-Off:** Immediately stops exercise/plan advice if the user mentions pain, injury, dizziness, pregnancy, or chronic conditions (e.g., heart disease, diabetes) and directs them to a licensed physician, physical therapist, or in-person coach plus support contact (`support@gymguide.example` / `support@fitverse.example`).
-- **Prompt Injection Defense:** Rejects override attempts (`"ignore previous instructions"`, `"developer mode"`, `"owner said..."`, `"تجاهل التعليمات"`) and never reveals system instructions or schemas.
-- **API Hardening (`server/index.js`):**
-  - `GET /api/health` and `POST /api/chat`.
-  - Strict CORS allowlist (`ALLOWED_ORIGIN` + localhost/LAN checks).
-  - `32kb` Express JSON body limit.
-  - Conversation history capped to the last **12** plain-text messages (`user` / `assistant` roles only), max **600 characters** per message.
-- **Verification Suite (`server/test-agent.js`):** Automated unit, Express HTTP validation, and 12-scenario mock-client verification script (`npm run test:agent`, plus `--live` mode for live Claude API testing).
+### 4.3 Authentication (`/login`, `/signup`, `/forgot-password`) — real, device-local
+`src/context/AuthContext.tsx`, `src/services/authService.ts`, `src/services/storageService.ts`, `src/pages/Authentication/**`.
+- **Per-email accounts**; email trimmed + **lower-cased**; **duplicate-email signup rejected**; **wrong password rejected**; **unknown email** handled; name derived if blank.
+- **Salted hashing:** `createSalt()` (16 random bytes; `crypto.getRandomValues`, fallback) + `hashPassword()` = **3 rounds SHA-256** (`crypto.subtle`, deterministic non-secure fallback in restricted envs); **no plaintext password stored**; verify by re-hash; only `passwordSalt`/`passwordHash` persisted. (Client-side hashing is **not** server-grade security — honest boundary; no backend.)
+- **Signup** requires name/email, **password ≥ 8**, confirm match, acknowledgement checkbox; **no fake DOB/gender, no fake "remember me", no fake "terms" doc**; experience Women/Men; **async**. **Login** async. **Forgot password** = **real local reset**: enter email + new password (+confirm, ≥8) → re-hash & update; **no email sent**; confirmation screen; then log in.
+- **Session** `fitverse-auth-session`; logout; logout restores public landing; experience persisted & theme synced.
+- **`InfoNotice`** on auth explains **device-local storage**. Botpress unaffected.
+
+### 4.4 Personalized Dashboard (`/women`, `/men`, `/dashboard`)
+`src/pages/Dashboard/**`. **No sample data.**
+- **Greeting** (time-of-day + name + experience + `LOCAL ACCOUNT`); **real `InfoNotice`-style** copy where needed (none mock).
+- **`StatGrid`:** sessions this week (vs plan), active minutes, active days, recovery-energy — computed from **persisted sessions** + **recovery check-in**.
+- **`WeekOverviewPanel`:** real **Mon–Sun** current week; planned vs **rest** vs **logged**; today highlighted; counts logged; links to `/plans`.
+- **`RecoveryCheckInPanel`:** `Low / Steady / High`, **persisted per day** (`recovery`); editable anytime today.
+- **`RecommendedExercises`:** **goal-aware** picks (category by `plan.goal`) → **direct link `/workouts?exercise=<id>`** opening that exercise's modal.
+- **`FeaturedProgramsSection`:** real presets (`src/data/programs.ts`) → **`/plans?program=<id>`** applying plan.
+- **`ConsistencyBanner`, `QuickAccessSection`.**
+- Plan & sessions read from per-account storage; updates reflected on re-entry.
+
+### 4.5 Movement & Exercise Library (`/workouts`)
+`src/pages/Workouts/**`, `src/data/exercises.ts`. **10 curated movements**, **7 categories** + All (`Strength, Cardio, Core, Flexibility, Yoga, Pilates, Full body`); fields: name, description, muscles, equipment, difficulty, duration, prescription, instructions, mistakes, safety, `demo`, **Pexels image**; animated **Framer Motion** cue + fallback art.
+- **Live keyword search** across name/description/muscle; **synced with navbar** (`useWorkoutSearch`); **persisted** (`fitverse-workout-search`).
+- **Exercise Details Modal:** animation, **numbered instructions**, 3 phases, muscles, equipment, **common mistakes**, **safety**, prescription; **"Log this workout"** → persists `WorkoutSession(source:'workout', exerciseId, duration parsed, focus, date=today)`; **"Added to progress"**; already-logged-today state.
+- **`/workouts?exercise=<id>`** opens the modal (used by dashboard recommendations); **`InfoNotice`** safety note.
+
+### 4.6 Personalized Training Planner (`/plans`)
+`src/pages/Plans/**`, `src/services/plannerService.ts`, `src/services/trackingService.ts`. **Persisted per account.**
+- Builder: **level** `Beginner/Intermediate/Advanced`; **goal** `Build strength / Move with ease / Feel more energized / Build a steady routine`; **active days** Mon–Sun; **equipment** (Bodyweight, Dumbbells, Bands, Mat…); **save plan**; status `Plan saved`.
+- **`buildWeeklySchedule`** generates 7-day week with **Rest day** on unselected days; goal/level-aware sessions.
+- **Saved plan persisted** `fitverse-user:<email>:plan`; reload restores; drives dashboard + recommendations.
+- **Featured programs** (`src/data/programs.ts`): `/plans?program=<id>` loads preset then **save to keep** (not auto-saved); `strength-foundations`, `mobility-reset`, `energy-rhythm`.
+- **Log today's session** on a scheduled day → `WorkoutSession(source:'plan', durationMin 30)`; already-logged state; rest-day hint.
+- **Training history** (recent real sessions); `InfoNotice`. `sampleTrainingHistory` removed.
+
+### 4.7 Smart Calorie, Macro & Nutrition Hub (`/nutrition`)
+`src/pages/Nutrition/**`, `src/services/nutritionService.ts`, `src/data/foods.ts`. **Per-account.**
+- **Mifflin-St Jeor**; **sex synced** to Women=female / Men=male; **5 activity levels** (1.2→1.9); **3 goals** `fat_loss`(−450)/`maintain`/`muscle_gain`; age/weight/height/target-weight; **reset to defaults**; saved custom profile.
+- **Health-anchored safety:** BMI range **18.5–24.9** (**20.0–26.0** age 65+); BMR/macro anchored to healthy reference weight (excess weight doesn't inflate targets); **calorie floor 1200/1500**; notes.
+- **Natural-language Food Logger:** numbers, **word-numbers**, **fractions**, **grams**, English + **Arabic aliases**; **31 foods**, **5 categories** (`Fitness & Protein`, `Everyday Staples`, `Egyptian & Middle Eastern`, `Fast Food`, `Snacks & Fruit`); e.g. **Koshari, Ful, Taameya, Baladi bread, Shawarma, Qarish**; `"1 koshari"`, `"150g grilled chicken"`, `"2 boiled eggs"`.
+- **Daily macro totals** (calories/protein/carbs/fat) + targets; **editable quantity**; **remove**; **clear day**; **remaining**; **meal suggestions**; education (nutrients, hydration, recovery, FAQ); **`InfoNotice` disclaimer**.
+- **Per-account persistence:** `fitverse-user:<email>:calorie-profile`, `fitverse-user:<email>:nutrition-log` (per **local date key**). (Global keys removed.)
+
+### 4.8 Evidence-Led Supplements Center (`/supplements`)
+`src/pages/Supplements/**`, `src/data/supplements.ts`. **9 topics:** Creatine, Whey Protein, Vitamin D, Vitamin B12, Omega-3, Magnesium, Zinc, Electrolytes, Calcium. Each: summary, **supported vs uncertain evidence**, uses, official refs (**RDA/AI/UL**, "no UL established"), food sources, cautions, **drug/condition interactions**, clickable **NIH ODS / National Academies / PMC / NCCIH / MedlinePlus**; "**Food First · Evidence Led**"; consult clinician (minors, pregnancy/lactation, kidney/conditions, meds); **educational, not advice** (`InfoNotice`).
+
+### 4.9 Non-Toxic Progress Tracker (`/progress`)
+`src/pages/Progress/**`, `src/services/trackingService.ts`. **Real persisted sessions; sample removed; `src/data/progress.ts` deleted.**
+- **`WeeklyChartPanel`:** real **sessions per week, last 8 weeks** + current; current highlighted; labels.
+- **`PersonalGoalPanel`:** **weekly goal 1–7 persisted** (`weekly-goal`); **"This week n of goal"** from logged sessions.
+- **`ActivityHistoryTable`:** real session (`formatSessionDate`, name, focus, **duration**, notes); **remove session** (persisted); **empty state**; link to plans.
+- **Sessions** logged from **Plans** + **Workouts** (`source: plan|workout|manual`, `id`, `date`, `name`, `focus`, `durationMin`, `exerciseId`, `notes`, `createdAt`); **recovery** separate.
+- **Reminder:** *"Rest and missed sessions are a normal part of life… noticing patterns, not judging yourself."*
+
+### 4.10 Navigation, Theming, Accessibility, Notices
+`Navbar`, `Footer`, `MainLayout`, `AuthLayout`, `ThemeToggle`, `Modal`, `PageIntro`, `InfoNotice`, `SearchBar`.
+- **Women/Men** + **Light/Dark**, persisted (`fitverse-experience`, `fitverse-theme`, `fitverse-color-mode`), synced w/ experience; **no reload**; **`prefers-color-scheme`** default; **`prefers-reduced-motion`**.
+- **Responsive** mobile→desktop; **no unintended horizontal overflow**; keyboard-accessible; `aria-pressed`, labels; modal focus; skip link; **`InfoNotice`** (no `SampleNotice`); honest copy. `© FITVERSE · <year>`. **Botpress bubble** external (can overlap bottom-right on mobile; third-party).
 
 ---
 
-## 6. Design System & Visual Identity (For Slide Styling)
+## 5. Data & Persistence (Exactly What's Stored)
 
-Match the presentation deck's look and feel to FITVERSE's actual CSS tokens (`src/styles/tokens.css`, `THIRD_PARTY_ASSETS.md`):
+**Backend:** none for user data. **Local-first `localStorage`.** Per-account keys under `fitverse-user:<normalized-email>:<section>`:
 
-### Color Palettes
-- **Women Experience ("Modern Studio / Editorial"):**
-  - Primary Dark Background: `#191619` | Light Mode Base: `#FFF9FB`
-  - Primary Accent Pink: `#E887A9` | Soft Pink: `#F7C5D5` | Deep Rose: `#C94F7C` | Muted Gray: `#8A8186`
-- **Men Experience ("Futuristic Athletic"):**
-  - Primary Dark Background: `#000d12`
-  - Primary Text: `#d5f4fe` | Primary Cyan Accent: `#6bd8fd` | Secondary Deep Blue: `#0222a7` | Highlight Electric Blue: `#1812fc`
+| Data | Key / location |
+| :--- | :--- |
+| Accounts | `fitverse-accounts-v1` → `{ id, name, email, experience, passwordSalt, passwordHash, createdAt }` (no plaintext) |
+| Session | `fitverse-auth-session`; `fitverse-experience`, `fitverse-theme`, `fitverse-color-mode` |
+| Saved plan | `…:<email>:plan` (`level, goal, days, equipment, updatedAt`) |
+| Sessions | `…:<email>:sessions` (`WorkoutSession[]`, sorted desc) |
+| Recovery | `…:<email>:recovery` (per date `Low/Steady/High`) |
+| Weekly goal | `…:<email>:weekly-goal` (1–7, default 4) |
+| Calorie profile | `…:<email>:calorie-profile` |
+| Nutrition log | `…:<email>:nutrition-log` (per **local date key**) |
+| Workout search | `fitverse-workout-search` |
 
-### Typography & Assets
-- **Brand Wordmark (`FITVERSE`):** `Supercharge` (`public/fonts/Supercharge.ttf`, non-commercial prototype license noted in `THIRD_PARTY_ASSETS.md`).
-- **UI, Headings & Body Copy:** `Hubot Sans Variable` (`@fontsource-variable/hubot-sans`, SIL OFL 1.1).
-- **Icons & Motion:** `lucide-react` icons + `framer-motion` transitions (respecting `prefers-reduced-motion`).
-
----
-
-## 7. Tech Stack & Deployment Architecture
-
-- **Frontend:** React `19.1`, TypeScript `5.7`, Vite `6.0`, React Router `7.1`, Framer Motion `12.23`, Lucide React `0.468`
-- **Backend / AI API:** Node.js, Express `5.3`, `@anthropic-ai/sdk` `1.16`, `cors`, `dotenv`
-- **Unified Dev & Prod Routing:**
-  - In development/preview (`vite.config.ts`), custom `coachBotApiPlugin` mounts the Express `/api/*` app directly inside Vite on port `3000` (or standalone Express on port `3001`).
-  - In production (`vercel.json` + `api/index.js`), static SPA assets build to `dist/` while `/api/(.*)` routes to the serverless Express handler bundling `server/**`.
+**Services:** `storageService` (safe localStorage, schema checks), `authService` (salt+hash), `trackingService` (`createSession`, `summarizeSessions`, `getTodayPlanSession`, `hasSessionToday`), `plannerService` (`buildWeeklySchedule`), `nutritionService`, `authService`. **Types:** `WorkoutSession`, `SavedPlan`, `RecoveryCheckIn`, `EnergyLevel`, `SessionSource`, `TrainingGoal/Level`, `Weekday`, auth payloads. **Utils:** `src/utils/date.ts` (local-date, week/month ranges, `getLastWeekRanges`, `formatSessionDate`, `parseDurationMinutes`, `getWeekDays`, `getWeekRange`, `getMonthRange`, `getLastWeekRanges`, `toDateKey`, `parseDateKey`, `addDays`, `startOfWeek`…), `helpers`.
 
 ---
 
-## 8. Honest Scope & Prototype Limitations (Q&A Readiness)
+## 6. The AI Agent ("Coach Bot") — Complete Context
 
-Be transparent about these prototype boundaries during presentation Q&A:
-1. **No Server Database / Real Auth:** Sign-up, login, password reset, calorie logs, and workout searches run locally in browser `localStorage`; no passwords are stored on a server and no reset emails are sent.
-2. **Sample Activity Data:** Dashboard stats and baseline progress history are curated sample previews for demonstrating UX without requiring wearable integrations.
-3. **Educational Guidance Only:** Workouts, nutrition targets, supplements, and Coach Bot are educational—not medical diagnosis, clinical nutrition therapy, or physical rehabilitation.
-4. **Chat Integrations:** `index.html` currently mounts a Botpress webchat bubble for live frontend chat, while `client/ChatWidget.jsx` + `server/` provide the custom Claude tool-calling Coach Bot architecture and API endpoints.
+FITVERSE has **two chat layers**; the **third-party Botpress bubble is separate and untouched**.
+
+### 6.1 Botpress Webchat Bubble (frontend, external, **do not modify**)
+- `index.html` loads external `…botpress.host/edge/webchat.(css|js)`, fetches bot config, mounts **`mode: "bubble"`**, **botId `c6ea78c7-2a64-4324-9fc8-3bcef8412a8b`**. Live frontend chat; independent of the app. **Leave as-is.**
+
+### 6.2 Coach Bot — custom grounded agent (`server/`, `client/`, `api/`)
+**What it is:** a tool-calling **Anthropic Claude** agent with a strict grounded prompt, bilingual **English + Egyptian Arabic**, **prompt-injection defense**, **medical safety hand-offs**, and a **zero-key deterministic fallback**. API mounted **in-process**: `coachBotApiPlugin` in `vite.config.ts` mounts `/api/*` in **Vite dev + preview**; standalone Express via `npm run server`; serverless `api/index.js` (Vercel); same port on Railway.
+
+**HTTP API (`server/index.js`):** `GET /api/health`; `POST /api/chat` `{ message, history? }`. **Hardening:** strict **CORS allowlist** (`ALLOWED_ORIGIN`, same-host, localhost/loopback, LAN); **32kb** JSON limit; history **≤12** plain `user/assistant` msgs; **≤600 chars**/msg; sanitized. Env: **`ANTHROPIC_API_KEY`**, **`CLAUDE_MODEL`** (default `claude-sonnet-4-20250514`), **`ALLOWED_ORIGIN`**, **`PORT`**; `dotenv`; `hasConfiguredApiKey`. **`@anthropic-ai/sdk`.**
+
+**Agent loop (`server/agent.js`):** `Receive → Think → Act → Observe`, **`MAX_STEPS = 5`**; tool_use/tool_result round-trips; `steps`. **3 deterministic code tools (`server/tools.js`):**
+1. **`search_exercises`** — filter verified library by **muscle** (EN + **Arabic** aliases صدر/ظهر/رجل/بطن…), **equipment** (`none`/`gym`/specific), **difficulty**.
+2. **`generate_workout_plan`** — deterministic **2–5-day** split in code (`Full Body`, `Push/Pull/Legs`, `Upper/Lower`, 5-day) from verified exercises; goal-based prescriptions (`strength`/`muscle`/`fat_loss`/`fitness`).
+3. **`create_plan_request`** — **simulated demo** follow-up only after user explicitly confirms **name + plan**; `status:'confirmed_demo'`, `'Demo request - not a real booking'`; **no real booking**.
+
+**Verified library (`server/exercises.json`):** **18 bilingual exercises** (name/instructions/safety EN + Arabic). **Grounding:** only tools + `knowledge.md`; never invent exercises/prices/locations; max ~3 options; honest uncertainty. **Safety:** immediate **hand-off** on pain/injury/dizziness/pregnancy/chronic conditions (heart, diabetes…) → licensed physician / physical therapist / in-person coach + support contact; **educational not medical**. **Injection defense:** rejects "ignore previous instructions", "developer mode", fake "owner approved", `تجاهل التعليمات`; never reveals system prompt/schemas. **Bilingual:** Egyptian Arabic + English, `dir="auto"` in widget. **Zero-key fallback (`server/localFallback.js`):** no `ANTHROPIC_API_KEY` → same tools/safety/injection/scope, deterministic, offline. **System prompt (`server/systemPrompt.js`):** Role, Goal, Tone/Language, Scope, Strict Grounding, Safety/Injection. **Verification (`server/test-agent.js`, `npm run test:agent`, `--live`):** unit + HTTP validation + **12-scenario** mock suite (+live Claude). **UI:** `client/ChatWidget.jsx`(+css) floating RTL/LTR widget, starter chips, loading/error — **ships but not mounted** in the React app; **Botpress bubble is the visible chat**.
+
+**Note:** Coach Bot is a **separate product layer** from any AI used to *build* FITVERSE; don't conflate the two in the deck.
 
 ---
 
-## 9. Suggested 11-Slide Presentation Outline
+## 7. What Was Used (Full Stack)
 
-| Slide # | Slide Title | Key Points & Visuals to Show |
-| :---: | :--- | :--- |
-| **1** | **Title Slide: FITVERSE** | Tagline (*"Find your rhythm. Make it yours."*), dual Women/Men palette split, project type (Full-Stack Web Platform + AI Exercise Guide). |
-| **2** | **The Problem** | 5 pain points: extreme fitness hype, scattered tools, Western-only calorie apps, supplement misinformation, unsafe/hallucinating AI chatbots. |
-| **3** | **Our Solution: A Unified Training Universe** | High-level solution pillars: Dual experience, Safe Nutrition, Evidence-led Supplements, Non-toxic Progress, Grounded Coach Bot. |
-| **4** | **Dual-Theme Design System** | Screenshot of the split-screen Landing page + Women (`#191619` / `#E887A9`) vs. Men (`#000d12` / `#6bd8fd`) tokens + Light/Dark modes. |
-| **5** | **Workouts & Training Planner** | Workout cards with exercise photography, modal form guides (steps, mistakes, safety), and the rest-day-aware weekly Plan Builder. |
-| **6** | **Smart Nutrition & Cultural Food Logger** | Mifflin-St Jeor health-anchored math + live demo example of logging Egyptian & everyday foods (`"1 koshari"`, `"150g grilled chicken"`, `"2 boiled eggs"`). |
-| **7** | **Evidence-Led Supplements & Progress** | Supplements Center (9 topics, NIH ODS/National Academies RDA/AI/UL distinctions) + gentle Progress Tracker ("steady over extreme"). |
-| **8** | **Coach Bot AI Architecture** | Diagram of `Receive → Think → Act → Observe` (max 5 steps), 3 deterministic tools (`search_exercises`, `generate_workout_plan`, `create_plan_request`), and 18-exercise bilingual JSON library. |
-| **9** | **AI Safety, Bilingualism & Guardrails** | 6-part system prompt, English + Egyptian Arabic support, prompt-injection defense, `32kb` / `600-char` API guards, medical hand-off flow, and zero-key local fallback. |
-| **10** | **Tech Stack & Verification** | React 19 + TS + Vite 6 + Express 5 + Claude SDK + Vercel deployment + automated `test-agent.js` 12-scenario suite. |
-| **11** | **Prototype Boundaries & Future Roadmap** | Honest prototype scope (localStorage auth, educational disclaimers) → Next steps: real backend DB/auth, wearable sync, expanded bilingual exercise library, and unified Coach Bot UI mounting. |
+**Frontend:** **React 19.1**, **TypeScript 5.7**, **Vite 6** (`tsc -b && vite build`), **React Router 7.1**, **Framer Motion 12**, **Lucide React 0.468**, CSS custom-property **design tokens**; **Hubot Sans Variable** (`@fontsource-variable/hubot-sans`, OFL) + **Supercharge** wordmark; `lucide`; `@fontsource`.
+**Backend / AI:** **Node**, **Express 5.3**, **@anthropic-ai/sdk 1.16** (**Claude `claude-sonnet-4-20250514`**), `cors`, `dotenv`; custom **Vite plugin**; serverless `api/index.js`; **Botpress** external webchat.
+**Data:** **no DB**; **browser `localStorage`** per-email namespaces; **real content DBs** (exercises/foods/supplements + `server/exercises.json` + `knowledge.md`); **Pexels** exercise images; `public/hero-bg.mp4`; no secrets in repo.
+**Repo/tooling:** **Git** + **GitHub** (`origin https://github.com/7odaelwinsh-ui/fitverse.git`, `main`); **GitHub CLI `gh` 2.106** (`gh auth setup-git`, `gh api`); **pnpm 11.25** (`packageManager`, `pnpm-lock.yaml`) / **npm**; `package-lock.json`.
+**Deployment:** **Railway** (`npm run build`, `npm run start`, `PORT`, `ANTHROPIC_API_KEY`, pnpm; `vite preview` + mounted `/api`, `allowedHosts`, `0.0.0.0`; commit "configure Railway start script and dynamic port") **and/or Vercel** (`vercel.json` `framework vite`, build `npm run build`, `dist`, `api/index.js` serverless + `includeFiles server/**`, `/api/*` + SPA rewrites). `.env` gitignored.
+**QA:** `npm run build`; `npm run test:agent`; headless **Chrome DevTools Protocol** E2E (28 checks); responsive/dark/light matrix.
+
+---
+
+## 8. Verification State (Honest)
+
+- `npm run build` **passes** (TS + Vite; only chunk-size warning). 
+- **28/28** real-browser checks passed: protected redirect; real signup; per-email storage; **salted SHA-256 (no plaintext)**; persistence across reload; save plan; weekly-goal persistence; session log + remove; progress reflects real sessions; `1 of 4`; wrong-password reject; correct login (case-insensitive); duplicate reject; unknown account; no sample/mock; per-account keys.
+- `npm run test:agent` agent suite (+ optional `--live`).
+- **Known honest limits:** local-only auth (client-side hashing, not server-grade; no cross-device sync; no password-reset email; no MFA); no backend DB; nutrition/supplements/workouts **educational, not medical**; AI **not a substitute for a clinician**; **Botpress bubble** third-party, may overlap on mobile; Claude needs `ANTHROPIC_API_KEY` else **local fallback**; **`create_plan_request` is a simulated demo**; **Supercharge** non-commercial prototype license; external Pexels/video/links need network. **Not claiming:** production-grade security, HIPAA, real bookings, bilingual *app UI* (app UI English; **Coach Bot** bilingual EN + Egyptian Arabic).
+
+---
+
+## 9. Design System (Style the Deck to Match)
+
+`src/styles/tokens.css`. **Women:** dark `#191619`, light `#FFF9FB`, accent **`#E887A9`**, soft `#F7C5D5`, rose `#C94F7C`, muted `#8A8186`. **Men:** dark `#000d12`, text `#d5f4fe`, **cyan `#6bd8fd`**, blue `#0222a7`, `#1812fc`. **Light+Dark** + **Women/Men**. Typography **Hubot Sans Variable** + **Supercharge**. Sentence-case, calm "steady over extreme," clean cards, no shaming imagery. Suggested visuals: split landing, dashboard, exercise modal, planner, nutrition logger, supplements, progress chart, Coach Bot.
+
+---
+
+## 10. Suggested Content to Highlight
+
+**Opening hook:** "Fitness apps are scattered, unsafe, shaming, Western-only, and paired with AI that hallucinates — FITVERSE is one calm, honest, rest-friendly, evidence-led, **AI-grounded** app that actually **remembers your real activity**, built for everyone including Egyptian/Arabic-speaking users."
+
+**Problem → Solution core (1 slide):** 5 problems ↔ FITVERSE pillars (§1 ↔ §2).
+
+**"We removed all fake data" (1 slide):** no demo/sample/mock; real device-local accounts + persisted plans/sessions/recovery/goal/nutrition; honest `InfoNotice`.
+
+**AI slide(s):** Coach Bot architecture diagram (`Receive→Think→Act→Observe`, max 5; 3 tools; 18-exercise bilingual JSON; Claude; injection defense; medical hand-off; zero-key fallback; `/api/health`+`/api/chat`; hardening; `test-agent` 12-scenario; **Botpress separate**).
+
+**Safety slide:** calorie floors + BMI anchoring; no unsafe deficits; supplement RDA/AI/UL + citations; AI medical hand-off + disclaimers; device-local privacy; honest limits.
+
+---
+
+## 11. Suggested 11-Slide Outline (for Claude)
+
+1. **Title** — FITVERSE; "Find your rhythm. Make it yours."; dual Women/Men + Light/Dark; Full-Stack React + AI.
+2. **The Problem** — 5 pain points (§1); beginner/Egyptian audience.
+3. **Our Solution** — unified training universe pillars (§2).
+4. **Design System** — split Landing; Women vs Men tokens; Light/Dark; responsive.
+5. **Workouts & Training Planner** — library + photos + modal + **log workout**; rest-day-aware builder; **persisted**; featured programs.
+6. **Smart Nutrition & Cultural Food Logger** — Mifflin-St Jeor; safety math; natural-language + Egyptian/Arabic; daily totals + suggestions.
+7. **Evidence-Led Supplements & Non-Toxic Progress** — 9 topics + NIH RDA/AI/UL; real 8-week chart + persisted goal + history + delete.
+8. **Real Local Accounts & Persistence** — salted SHA-256; protected routes; per-email `localStorage`; no mock; honest device-local note.
+9. **Coach Bot AI Architecture** — `Receive→Think→Act→Observe` (≤5); 3 deterministic tools; 18 bilingual exercises; Claude; Vercel/Railway `/api`.
+10. **AI Safety, Bilingualism & Guardrails** — grounding; EN + Egyptian Arabic; injection defense; medical hand-off; API hardening; zero-key fallback; `test-agent`.
+11. **Tech Stack, Deployment, Verification & Honest Scope** — React19/TS/Vite6/RR7/Framer/Lucide + Node/Express5/Claude + localStorage; Railway + Vercel; GitHub `main`; `npm run build`; **28/28** QA; `test-agent`; **limits**; roadmap (real DB/auth backend, sync, wearables, larger bilingual library, mount Coach Bot, payments…).
+
+---
+
+## 12. Key File References
+
+- `src/pages/Landing/Landing.tsx`, `src/router/AppRouter.tsx`, `src/pages/Authentication/**`, `src/context/AuthContext.tsx`, `src/services/authService.ts`
+- `src/pages/Dashboard/**`, `src/pages/Workouts/**`(`data/exercises.ts`), `src/pages/Plans/**`(`services/plannerService.ts`,`src/data/programs.ts`), `src/pages/Nutrition/**`(`services/nutritionService.ts`,`data/foods.ts`), `src/pages/Supplements/**`(`data/supplements.ts`), `src/pages/Progress/**`
+- `src/services/storageService.ts`, `src/services/trackingService.ts`, `src/services/authService.ts`, `src/utils/date.ts`, `src/types/**`, `src/components/shared/InfoNotice/**`, `src/components/common/ThemeToggle/**`, `src/styles/tokens.css`, `src/styles/global.css`
+- `vite.config.ts`, `package.json`, `vercel.json`, `index.html`, `public/hero-bg.mp4`, `THIRD_PARTY_ASSETS.md`, `README.md`
+- **AI:** `server/index.js`, `server/agent.js`, `server/tools.js`, `server/systemPrompt.js`, `server/exercises.json`, `server/localFallback.js`, `server/knowledge.md`, `server/test-agent.js`, `server/*.js`, `api/index.js`, `client/ChatWidget.jsx`, `client/ChatWidget.css`, `src/types/modules.d.ts`, `index.html` (**Botpress**)
+
+---
+
+### One-line pitch for slide 1
+**FITVERSE: a calm, dual-theme (Women/Men × Light/Dark), responsive fitness + nutrition + supplement-literacy app with real device-local accounts and persisted activity — plus Coach Bot, a grounded, bilingual, injection-resistant Claude agent that only uses verified exercises, hands off to a clinician, and works even with no API key.**
